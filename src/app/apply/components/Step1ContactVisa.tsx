@@ -3,6 +3,7 @@
 import { useState, useEffect, useRef, useMemo } from 'react';
 import Link from 'next/link';
 import { BellAlertIcon, ClockIcon, RocketLaunchIcon } from '@heroicons/react/24/outline';
+import PassengerCountSelector from './PassengerCountSelector';
 import { VisaType } from '@/types/visa';
 import countryCallingCodes from '@/data/countryCallingCodes.json';
 import { VIETNAM_ENTRY_AIRPORTS } from '@/data/vietnamEntryAirports';
@@ -447,27 +448,13 @@ export default function Step1ContactVisa({
           </div>
 
           {/* Number of Passengers */}
-          <div className="mb-4">
-            <label
-              htmlFor="passengerCount"
-              className="block text-sm font-medium text-gray-700 mb-2"
-            >
-              Number of Passengers *
-            </label>
-            <select
-              id="passengerCount"
-              value={data.passengerCount}
-              onChange={(e) => handleChange('passengerCount', Number(e.target.value))}
-              className="w-full px-3 py-2 min-h-[48px] text-base border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-brand-primary text-gray-900"
-              required
-            >
-              {Array.from({ length: 15 }, (_, i) => i + 1).map((num) => (
-                <option key={num} value={num}>
-                  {num} {num === 1 ? 'Passenger' : 'Passengers'}
-                </option>
-              ))}
-            </select>
-          </div>
+          <PassengerCountSelector
+            value={data.passengerCount || 1}
+            onChange={(nextCount) => handleChange('passengerCount', nextCount)}
+            activeClassName="border-brand-primary bg-brand-primary text-white"
+            accentTextClassName="text-brand-primary"
+            focusOutlineClassName="focus-visible:outline-brand-primary"
+          />
 
           {/* Processing options — shown once visa type is selected */}
           {data.visaTypeId && (
