@@ -227,8 +227,6 @@ export default function Step1ContactVisa({
     if (!data.phoneNumber.trim()) newErrors.phoneNumber = 'Phone number is required';
     else if (!/^\d{7,15}$/.test(data.phoneNumber.replace(/\s/g, '')))
       newErrors.phoneNumber = 'Please enter a valid phone number (7-15 digits)';
-    if (!data.gender) newErrors.gender = 'Please select your gender';
-    if (!data.portName) newErrors.portName = 'Please select your arrival airport';
     if (!data.visaTypeId) {
       // urgency block only meaningful with a visa; visa error already set above
     } else if (!isUrgencyAllowed(data.urgency ?? '', processingAvailability)) {
@@ -420,10 +418,14 @@ export default function Step1ContactVisa({
             </div>
           </div>
 
+          <p className="mb-4 rounded-md border border-blue-100 bg-blue-50 px-3 py-2 text-xs text-blue-900">
+            No confirmed flight or hotel bookings required to start — estimated dates are fine.
+          </p>
+
           {/* Arrival Airport */}
           <div className="mb-4">
             <label htmlFor="portName" className="block text-sm font-medium text-gray-700 mb-2">
-              Arrival Airport *
+              Arrival Airport <span className="text-xs font-normal text-gray-500">(optional)</span>
             </label>
             <select
               id="portName"
@@ -432,9 +434,8 @@ export default function Step1ContactVisa({
               className={`w-full px-3 py-2 min-h-[48px] text-base border rounded-md focus:outline-none focus:ring-2 focus:ring-brand-primary text-gray-900 ${
                 errors.portName ? 'border-red-300' : 'border-gray-300'
               }`}
-              required
             >
-              <option value="">Choose your arrival airport</option>
+              <option value="">Select arrival airport (or confirm later)</option>
               {VIETNAM_ENTRY_AIRPORTS.map((airport) => (
                 <option key={airport} value={airport}>
                   {airport}
@@ -644,29 +645,6 @@ export default function Step1ContactVisa({
             {errors.phoneNumber && (
               <p className="mt-1 text-sm text-red-600">{errors.phoneNumber}</p>
             )}
-          </div>
-
-          {/* Gender */}
-          <div className="mb-4">
-            <label className="block text-sm font-medium text-gray-700 mb-2">Gender *</label>
-            <div className="flex gap-4">
-              {['male', 'female'].map((g) => (
-                <label className="flex items-center" key={g}>
-                  <input
-                    type="radio"
-                    name="gender"
-                    value={g}
-                    checked={data.gender === g}
-                    onChange={(e) => handleChange('gender', e.target.value)}
-                    disabled={isReadOnly}
-                    className={`mr-2 ${isReadOnly ? 'cursor-not-allowed' : ''}`}
-                    required
-                  />
-                  <span className="text-sm text-gray-700 capitalize">{g}</span>
-                </label>
-              ))}
-            </div>
-            {errors.gender && <p className="mt-1 text-sm text-red-600">{errors.gender}</p>}
           </div>
         </div>
 

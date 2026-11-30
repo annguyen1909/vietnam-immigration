@@ -667,7 +667,12 @@ export default function ApplyPage() {
           />
         );
       case 4:
-        return <Step4Documents applicationData={applicationData} />;
+        return (
+          <Step4Documents
+            applicationData={applicationData}
+            onPassengersUpdated={(passengers) => handleDataChange({ passengers })}
+          />
+        );
       default:
         return null;
     }
@@ -743,7 +748,13 @@ export default function ApplyPage() {
         applicationData.status !== 'Visa Result Sent' &&
         applicationData.status !== 'Closed - Chargeback' && (
           <>
-            <main className="flex-grow bg-brand-surface-alt py-8 sm:py-12">
+            <main
+              className={`flex-grow bg-brand-surface-alt py-8 sm:py-12 ${
+                (currentStep !== 3 || !isPaymentSuccess) && currentStep !== 4 && selectedVisa
+                  ? 'pb-24 lg:pb-12'
+                  : ''
+              }`}
+            >
               {currentStep !== 3 || !isPaymentSuccess ? (
                 <div className="mx-auto max-w-6xl px-5 sm:px-8 lg:px-10 mb-6 sm:mb-8">
                   <ApplicationProgress currentStep={currentStep} />

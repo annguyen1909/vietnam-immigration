@@ -97,6 +97,8 @@ export default function Step2Passengers({
       addOns: p.addOns?.filter((a) => a.type !== 'insurance'),
     }));
 
+  const [deferPassportDetails, setDeferPassportDetails] = useState(false);
+
   // Check if all passengers have required info filled
   const allPassengersFilled = useMemo(() => {
     return passengers.every(
@@ -188,9 +190,12 @@ export default function Step2Passengers({
       if (!p.id) passengerErrors.id = 'Passenger ID is missing. Please refresh and try again.';
       if (!p.fullName.trim()) passengerErrors.fullName = 'Full name is required.';
       if (!p.nationality) passengerErrors.nationality = 'Nationality is required.';
-      if (!p.passportNumber.trim()) passengerErrors.passportNumber = 'Passport number is required.';
-      if (!p.dateOfBirth) passengerErrors.dateOfBirth = 'Date of birth is required.';
-      if (!p.gender) passengerErrors.gender = 'Gender is required.';
+      if (!deferPassportDetails) {
+        if (!p.passportNumber.trim())
+          passengerErrors.passportNumber = 'Passport number is required.';
+        if (!p.dateOfBirth) passengerErrors.dateOfBirth = 'Date of birth is required.';
+        if (!p.gender) passengerErrors.gender = 'Gender is required.';
+      }
 
       if (Object.keys(passengerErrors).length > 0) {
         isValid = false;
@@ -205,17 +210,68 @@ export default function Step2Passengers({
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (validateForm()) {
-      onSubmit({ passengers });
+      const payload = deferPassportDetails
+        ? stripInsuranceFromPassengers(passengers).map((p) => ({
+            ...p,
+            passportNumber: '',
+            dateOfBirth: '',
+            gender: '',
+          }))
+        : passengers;
+      onSubmit({ passengers: payload });
     }
   };
 
   return (
     <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6 sm:p-8 md:p-10">
       <h2 className="text-xl font-semibold text-gray-900 mb-6">Step 2: Passenger Information</h2>
-      <p className="text-gray-600 mb-6">
+      <p className="text-gray-600 mb-4">
         Please enter the details for all {data.passengerCount} passengers. Ensure the information
         exactly matches the details on each person&apos;s passport or travel document.
       </p>
+
+      {/* Defer Passport Details Toggle */}
+      <div className="mb-6 rounded-xl border border-blue-200 bg-blue-50/70 p-4">
+        <label className="flex items-start gap-3 cursor-pointer">
+          <input
+            type="checkbox"
+            checked={deferPassportDetails}
+            onChange={(e) => {
+              const checked = e.target.checked;
+              setDeferPassportDetails(checked);
+              if (checked) {
+                const stripped = stripInsuranceFromPassengers(passengers);
+                setPassengers(stripped);
+                onPassengersChange?.(stripped);
+                setErrors((prev) =>
+                  prev.map(({ fullName, nationality, id }) => ({
+                    ...(id ? { id } : {}),
+                    ...(fullName ? { fullName } : {}),
+                    ...(nationality ? { nationality } : {}),
+                  }))
+                );
+              }
+            }}
+            className="mt-0.5 h-4 w-4 rounded border-gray-300 text-brand-primary focus:ring-brand-primary"
+          />
+          <div className="text-sm">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="font-semibold text-gray-900">
+                I don&apos;t have all passport numbers with me right now — add them after payment
+              </span>
+              {data.passengerCount >= 2 && (
+                <span className="inline-flex items-center rounded-full bg-emerald-100 px-2.5 py-0.5 text-xs font-medium text-emerald-800">
+                  Popular for families &amp; groups
+                </span>
+              )}
+            </div>
+            <p className="mt-1 text-xs text-gray-600">
+              Complete payment now to lock in your queue spot and upload photos or enter passport
+              numbers right after checkout in Step 4.
+            </p>
+          </div>
+        </label>
+      </div>
 
       <form onSubmit={handleSubmit} className="space-y-8">
         {passengers.map((passenger, index) => (
@@ -268,87 +324,96 @@ export default function Step2Passengers({
                 )}
               </div>
 
-              {/* Passport Number */}
-              <div>
-                <label
-                  htmlFor={`passportNumber-${index}`}
-                  className="block text-sm font-medium text-gray-700 mb-2"
-                >
-                  Passport/Document Number
-                </label>
-                <input
-                  type="text"
-                  id={`passportNumber-${index}`}
-                  value={passenger.passportNumber}
-                  onChange={(e) => handleChange(index, 'passportNumber', e.target.value)}
-                  className={`w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-brand-primary text-gray-900 ${errors[index]?.passportNumber ? 'border-red-500' : 'border-gray-300'}`}
-                />
-                {errors[index]?.passportNumber && (
-                  <p className="text-sm text-red-600 mt-1">{errors[index].passportNumber}</p>
-                )}
-              </div>
-
-              {/* Date of Birth */}
-              <div>
-                <label
-                  htmlFor={`dateOfBirth-${index}`}
-                  className="block text-sm font-medium text-gray-700 mb-2"
-                >
-                  Date of Birth
-                </label>
-                <input
-                  type="date"
-                  id={`dateOfBirth-${index}`}
-                  value={passenger.dateOfBirth}
-                  onChange={(e) => handleChange(index, 'dateOfBirth', e.target.value)}
-                  className={`w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-brand-primary text-gray-900 ${errors[index]?.dateOfBirth ? 'border-red-500' : 'border-gray-300'}`}
-                />
-                {errors[index]?.dateOfBirth && (
-                  <p className="text-sm text-red-600 mt-1">{errors[index].dateOfBirth}</p>
-                )}
-              </div>
-
-              {/* Gender */}
-              <div className="md:col-span-2">
-                <label className="block text-sm font-medium text-gray-700 mb-2">Gender</label>
-                <div className="flex gap-4">
-                  {['male', 'female'].map((gender) => (
-                    <label key={gender} className="flex items-center">
-                      <input
-                        type="radio"
-                        name={`gender-${index}`}
-                        value={gender}
-                        checked={passenger.gender === gender}
-                        onChange={(e) => handleChange(index, 'gender', e.target.value)}
-                        className="mr-2"
-                      />
-                      <span className="capitalize text-gray-800">{gender}</span>
-                    </label>
-                  ))}
+              {deferPassportDetails ? (
+                <div className="md:col-span-2 rounded-md border border-dashed border-slate-300 bg-white px-3 py-2.5 text-xs text-slate-600">
+                  Passport number, date of birth, and gender will be completed right after payment
+                  in Step 4.
                 </div>
-                {errors[index]?.gender && (
-                  <p className="text-sm text-red-600 mt-1">{errors[index].gender}</p>
-                )}
-              </div>
+              ) : (
+                <>
+                  {/* Passport Number */}
+                  <div>
+                    <label
+                      htmlFor={`passportNumber-${index}`}
+                      className="block text-sm font-medium text-gray-700 mb-2"
+                    >
+                      Passport/Document Number
+                    </label>
+                    <input
+                      type="text"
+                      id={`passportNumber-${index}`}
+                      value={passenger.passportNumber}
+                      onChange={(e) => handleChange(index, 'passportNumber', e.target.value)}
+                      className={`w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-brand-primary text-gray-900 ${errors[index]?.passportNumber ? 'border-red-500' : 'border-gray-300'}`}
+                    />
+                    {errors[index]?.passportNumber && (
+                      <p className="text-sm text-red-600 mt-1">{errors[index].passportNumber}</p>
+                    )}
+                  </div>
+
+                  {/* Date of Birth */}
+                  <div>
+                    <label
+                      htmlFor={`dateOfBirth-${index}`}
+                      className="block text-sm font-medium text-gray-700 mb-2"
+                    >
+                      Date of Birth
+                    </label>
+                    <input
+                      type="date"
+                      id={`dateOfBirth-${index}`}
+                      value={passenger.dateOfBirth}
+                      onChange={(e) => handleChange(index, 'dateOfBirth', e.target.value)}
+                      className={`w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-brand-primary text-gray-900 ${errors[index]?.dateOfBirth ? 'border-red-500' : 'border-gray-300'}`}
+                    />
+                    {errors[index]?.dateOfBirth && (
+                      <p className="text-sm text-red-600 mt-1">{errors[index].dateOfBirth}</p>
+                    )}
+                  </div>
+
+                  {/* Gender */}
+                  <div className="md:col-span-2">
+                    <label className="block text-sm font-medium text-gray-700 mb-2">Gender</label>
+                    <div className="flex gap-4">
+                      {['male', 'female'].map((gender) => (
+                        <label key={gender} className="flex items-center">
+                          <input
+                            type="radio"
+                            name={`gender-${index}`}
+                            value={gender}
+                            checked={passenger.gender === gender}
+                            onChange={(e) => handleChange(index, 'gender', e.target.value)}
+                            className="mr-2"
+                          />
+                          <span className="capitalize text-gray-800">{gender}</span>
+                        </label>
+                      ))}
+                    </div>
+                    {errors[index]?.gender && (
+                      <p className="text-sm text-red-600 mt-1">{errors[index].gender}</p>
+                    )}
+                  </div>
+                </>
+              )}
             </div>
           </div>
         ))}
 
-        {travelInsurance && !allPassengersFilled && (
+        {!deferPassportDetails && travelInsurance && !allPassengersFilled && (
           <p className="text-sm text-gray-500 mt-2">
             Travel insurance options appear after you complete all fields for every passenger (name,
             nationality, passport, date of birth, and gender).
           </p>
         )}
 
-        {travelInsurance && allPassengersFilled && !allUnder50 && (
+        {!deferPassportDetails && travelInsurance && allPassengersFilled && !allUnder50 && (
           <p className="text-sm text-gray-500 mt-2">
             Travel insurance is not offered when any passenger is 50 years old or older.
           </p>
         )}
 
         {/* Insurance: only if every passenger is under 50; hidden if any passenger is 50+ */}
-        {travelInsurance && allPassengersFilled && allUnder50 && (
+        {!deferPassportDetails && travelInsurance && allPassengersFilled && allUnder50 && (
           <div className="mt-8 bg-brand-surface-alt border border-brand-border rounded-lg p-6">
             <div className="flex items-center justify-between mb-4">
               <span className="text-lg font-semibold text-gray-900">

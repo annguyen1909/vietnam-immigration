@@ -51,12 +51,12 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: 'Missing required visa details' }, { status: 400 });
     }
 
-    if (!fullName || !email || !areaCode || !phoneNumber || !gender) {
+    if (!fullName || !email || !areaCode || !phoneNumber) {
       return NextResponse.json({ error: 'Missing required personal information' }, { status: 400 });
     }
 
     const portNameValue = typeof portName === 'string' ? portName.trim() : '';
-    if (!isVietnamEntryAirport(portNameValue)) {
+    if (portNameValue && !isVietnamEntryAirport(portNameValue)) {
       return NextResponse.json({ error: 'Please select a valid arrival airport' }, { status: 400 });
     }
 
@@ -108,7 +108,7 @@ export async function POST(request: NextRequest) {
           fullName,
           areaCode,
           phoneNumber,
-          gender,
+          gender: gender || 'Unknown',
           password: hashedPassword,
           websiteCreatedAt: WEBSITE,
         },
@@ -141,8 +141,8 @@ export async function POST(request: NextRequest) {
         additionalCharges: 0,
         ...(urgencyValue ? { urgency: urgencyValue } : {}),
         ...(additionalChargesDetails ? { additionalChargesDetails } : {}),
-        portType: 'Airport',
-        portName: portNameValue,
+        portType: portNameValue ? 'Airport' : null,
+        portName: portNameValue || null,
         // Initialize passengers with snapshot pricing (discounted service fee for groups)
         Passenger: {
           create: passengerIds.map((id) => ({
@@ -167,8 +167,8 @@ export async function POST(request: NextRequest) {
       status: application.status,
       total: total,
       urgency: urgencyValue,
-      portType: 'Airport',
-      portName: portNameValue,
+      portType: portNameValue ? 'Airport' : null,
+      portName: portNameValue || null,
       passengerIds: application.Passenger.map((p) => p.id),
     });
   } catch (error) {

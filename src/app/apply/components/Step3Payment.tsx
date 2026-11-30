@@ -375,10 +375,38 @@ function Step3PaymentContent({
           </div>
 
           <form id="payment-form" onSubmit={handleSubmit}>
+            {/* Risk-Reversal Guarantee Callout */}
+            <div className="mt-6 mb-4 rounded-xl border border-emerald-200 bg-emerald-50/90 px-4 py-3 text-xs text-emerald-950">
+              <div className="flex items-start gap-2.5">
+                <svg
+                  className="mt-0.5 h-4 w-4 shrink-0 text-emerald-700"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"
+                  />
+                </svg>
+                <div className="space-y-0.5">
+                  <p className="font-semibold text-emerald-900">
+                    100% service fee refund if your visa application is rejected
+                  </p>
+                  <p className="text-emerald-800">
+                    Manual pre-submission review by our visa specialists · Upload passport photos &
+                    complete any remaining details right after payment in Step 4.
+                  </p>
+                </div>
+              </div>
+            </div>
+
             <button
               disabled={isProcessing || !isStripeAvailable}
               id="submit"
-              className="w-full bg-brand-accent hover:bg-[#ffcb3c] text-brand-ink font-bold py-3 px-6 rounded-xl text-lg shadow transition mt-6 disabled:opacity-50 disabled:cursor-not-allowed"
+              className="w-full bg-brand-accent hover:bg-[#ffcb3c] text-brand-ink font-bold py-3 px-6 rounded-xl text-lg shadow transition disabled:opacity-50 disabled:cursor-not-allowed"
             >
               <span id="button-text">
                 {isProcessing ? <div className="spinner" id="spinner"></div> : 'Pay now'}
@@ -712,7 +740,8 @@ function Step3PaymentSuccess({
                       Passenger {index + 1}: {p.fullName}
                     </p>
                     <p className="text-sm text-gray-600">
-                      Passport: {p.passportNumber} | DOB: {formatDate(p.dateOfBirth)}
+                      Passport: {p.passportNumber || 'Add in Step 4'} | DOB:{' '}
+                      {p.dateOfBirth ? formatDate(p.dateOfBirth) : 'Add in Step 4'}
                     </p>
                   </div>
                 ))}

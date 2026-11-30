@@ -1,11 +1,12 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { ApplicationData } from '@/types/index';
+import { ApplicationData, Passenger } from '@/types/index';
 import { formatDisplayDate } from '@/lib/date';
 
 interface Step4DocumentsProps {
   applicationData: ApplicationData;
+  onPassengersUpdated?: (passengers: Passenger[]) => void;
 }
 
 interface DocumentRequirement {
@@ -29,13 +30,66 @@ interface UploadedDocument {
 
 type UploadError = string | null | { type: 'AUTH'; message: string; applicationId: string };
 
-export default function Step4Documents({ applicationData }: Step4DocumentsProps) {
+export default function Step4Documents({
+  applicationData,
+  onPassengersUpdated,
+}: Step4DocumentsProps) {
   const [isApplicationInfoExpanded, setIsApplicationInfoExpanded] = useState(false);
   const [uploadedDocuments, setUploadedDocuments] = useState<UploadedDocument[]>([]);
   const [isUploading, setIsUploading] = useState(false);
   const [uploadError, setUploadError] = useState<UploadError>(null);
   const [documentRequirements, setDocumentRequirements] = useState<DocumentRequirement[]>([]);
   const [isLoadingRequirements, setIsLoadingRequirements] = useState(true);
+  const [passportDrafts, setPassportDrafts] = useState<Passenger[]>(
+    () => applicationData.passengers || []
+  );
+  const [isSavingPassports, setIsSavingPassports] = useState(false);
+  const [passportSaveError, setPassportSaveError] = useState<string | null>(null);
+  const [passportSaveSuccess, setPassportSaveSuccess] = useState(false);
+
+  useEffect(() => {
+    setPassportDrafts(applicationData.passengers || []);
+  }, [applicationData.passengers]);
+
+  const hasIncompletePassports = (applicationData.passengers || []).some(
+    (p) => !p.passportNumber?.trim() || !p.dateOfBirth || !p.gender
+  );
+
+  const handlePassportDraftChange = (index: number, field: keyof Passenger, value: string) => {
+    setPassportSaveSuccess(false);
+    setPassportSaveError(null);
+    setPassportDrafts((prev) => prev.map((p, i) => (i === index ? { ...p, [field]: value } : p)));
+  };
+
+  const handleSavePassports = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!applicationData.applicationId) return;
+    setIsSavingPassports(true);
+    setPassportSaveError(null);
+    setPassportSaveSuccess(false);
+    try {
+      const response = await fetch(
+        `/api/applications/${applicationData.applicationId}/passengers`,
+        {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ passengers: passportDrafts }),
+        }
+      );
+      const result = await response.json();
+      if (!response.ok) {
+        throw new Error(result.error || 'Failed to save passenger details');
+      }
+      setPassportSaveSuccess(true);
+      if (onPassengersUpdated) {
+        onPassengersUpdated(passportDrafts);
+      }
+    } catch (err) {
+      setPassportSaveError(err instanceof Error ? err.message : 'Failed to save passenger details');
+    } finally {
+      setIsSavingPassports(false);
+    }
+  };
 
   // Load document requirements and existing documents on component mount
   useEffect(() => {
@@ -330,10 +384,12 @@ export default function Step4Documents({ applicationData }: Step4DocumentsProps)
                   <label className="block text-sm font-medium text-gray-600">Phone</label>
                   <p className="text-gray-900 font-medium">{applicationData.phoneNumber}</p>
                 </div>
-                <div>
-                  <label className="block text-sm font-medium text-gray-600">Gender</label>
-                  <p className="text-gray-900 font-medium">{applicationData.gender}</p>
-                </div>
+                {applicationData.gender && (
+                  <div>
+                    <label className="block text-sm font-medium text-gray-600">Gender</label>
+                    <p className="text-gray-900 font-medium capitalize">{applicationData.gender}</p>
+                  </div>
+                )}
                 <div>
                   <label className="block text-sm font-medium text-gray-600">
                     Travel Start Date
@@ -414,6 +470,95 @@ export default function Step4Documents({ applicationData }: Step4DocumentsProps)
           </div>
         )}
       </div>
+
+      {hasIncompletePassports && (
+        <div className="mb-8 rounded-xl border border-amber-300 bg-amber-50/70 p-5">
+          <div className="mb-4">
+            <h3 className="text-lg font-semibold text-amber-950">
+              Complete Passenger Passport Details
+            </h3>
+            <p className="text-sm text-amber-900">
+              Your payment is confirmed. Please fill in the remaining passport details below so our
+              team can prepare your Vietnam eVisa submission.
+            </p>
+          </div>
+          <form onSubmit={handleSavePassports} className="space-y-4">
+            {passportDrafts.map((passenger, index) => (
+              <div
+                key={passenger.id || index}
+                className="rounded-lg border border-amber-200 bg-white p-4 space-y-3"
+              >
+                <h4 className="font-semibold text-gray-900 text-sm">
+                  Passenger {index + 1}: {passenger.fullName}
+                </h4>
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+                  <div>
+                    <label className="block text-xs font-medium text-gray-700 mb-1">
+                      Passport Number *
+                    </label>
+                    <input
+                      type="text"
+                      value={passenger.passportNumber || ''}
+                      onChange={(e) =>
+                        handlePassportDraftChange(index, 'passportNumber', e.target.value)
+                      }
+                      className="w-full px-3 py-2 text-sm border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 text-gray-900"
+                      placeholder="Passport number"
+                      required
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-medium text-gray-700 mb-1">
+                      Date of Birth *
+                    </label>
+                    <input
+                      type="date"
+                      value={
+                        passenger.dateOfBirth ? String(passenger.dateOfBirth).slice(0, 10) : ''
+                      }
+                      onChange={(e) =>
+                        handlePassportDraftChange(index, 'dateOfBirth', e.target.value)
+                      }
+                      className="w-full px-3 py-2 text-sm border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 text-gray-900"
+                      required
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-medium text-gray-700 mb-1">Gender *</label>
+                    <select
+                      value={passenger.gender || ''}
+                      onChange={(e) => handlePassportDraftChange(index, 'gender', e.target.value)}
+                      className="w-full px-3 py-2 text-sm border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 text-gray-900"
+                      required
+                    >
+                      <option value="">Select</option>
+                      <option value="male">Male</option>
+                      <option value="female">Female</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+            ))}
+            {passportSaveError && (
+              <p className="text-sm text-red-700 bg-red-50 border border-red-200 rounded-md px-3 py-2">
+                {passportSaveError}
+              </p>
+            )}
+            {passportSaveSuccess && (
+              <p className="text-sm text-emerald-800 bg-emerald-50 border border-emerald-200 rounded-md px-3 py-2">
+                Passenger passport details saved.
+              </p>
+            )}
+            <button
+              type="submit"
+              disabled={isSavingPassports}
+              className="px-4 py-2 rounded-md text-sm font-semibold text-white bg-blue-600 hover:bg-blue-700 disabled:bg-gray-400"
+            >
+              {isSavingPassports ? 'Saving details...' : 'Save Passport Details'}
+            </button>
+          </form>
+        </div>
+      )}
 
       {/* Document Requirements */}
       <div className="mb-8">
