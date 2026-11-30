@@ -128,8 +128,18 @@ async function handlePaymentSuccess(paymentIntent: Stripe.PaymentIntent) {
       billingZipcode = 'Billing Form Data Missing';
     }
 
-    await prisma.stripeActivity.create({
-      data: {
+    // Upsert: a failed 3DS attempt on the same PaymentIntent may already have written this id.
+    const successDescription = `Payment of $${(paymentIntent.amount / 100).toFixed(2)} ${paymentIntent.currency.toUpperCase()} - Made by ${cardholderName}. Landing: ${paymentIntent.metadata?.landing || 'unknown'}.`;
+    await prisma.stripeActivity.upsert({
+      where: { id: `payment_${paymentIntent.id}` },
+      update: {
+        title: 'Payment',
+        amount: paymentIntent.amount / 100,
+        status: 'succeeded',
+        description: successDescription,
+        timestamp: new Date(),
+      },
+      create: {
         id: `payment_${paymentIntent.id}`,
         applicationId: application.id,
         type: 'Payment',
@@ -137,7 +147,7 @@ async function handlePaymentSuccess(paymentIntent: Stripe.PaymentIntent) {
         amount: paymentIntent.amount / 100,
         status: 'succeeded',
         transactionId: `payment_${paymentIntent.id}`,
-        description: `Payment of $${(paymentIntent.amount / 100).toFixed(2)} ${paymentIntent.currency.toUpperCase()} - Made by ${cardholderName}. Landing: ${paymentIntent.metadata?.landing || 'unknown'}.`,
+        description: successDescription,
         timestamp: new Date(),
       },
     });
@@ -254,6 +264,14 @@ async function handlePaymentFailure(paymentIntent: Stripe.PaymentIntent) {
       return;
     }
 
+    // A late failure event from an earlier attempt must not downgrade a paid order.
+    if (application.paymentStatus === 'Payment Completed') {
+      console.log(
+        `Webhook Info: Ignoring payment_intent.payment_failed for already-paid application ${applicationId}.`
+      );
+      return;
+    }
+
     await prisma.application.update({
       where: { applicationId },
       data: {
@@ -261,8 +279,20 @@ async function handlePaymentFailure(paymentIntent: Stripe.PaymentIntent) {
       },
     });
 
-    await prisma.stripeActivity.create({
-      data: {
+    const failureDescription =
+      `Failed payment of $${(paymentIntent.amount / 100).toFixed(2)} ${paymentIntent.currency.toUpperCase()}. ` +
+      `Reason: ${paymentIntent.last_payment_error?.message || 'Unknown reason'}.`;
+    // Upsert: repeated failed attempts on the same PaymentIntent reuse this id.
+    await prisma.stripeActivity.upsert({
+      where: { id: `payment_${paymentIntent.id}` },
+      update: {
+        title: 'Payment Failed',
+        amount: paymentIntent.amount / 100,
+        status: 'failed',
+        description: failureDescription,
+        timestamp: new Date(),
+      },
+      create: {
         id: `payment_${paymentIntent.id}`,
         applicationId: application.id,
         type: 'Payment',
@@ -270,9 +300,7 @@ async function handlePaymentFailure(paymentIntent: Stripe.PaymentIntent) {
         amount: paymentIntent.amount / 100,
         status: 'failed',
         transactionId: `payment_${paymentIntent.id}`,
-        description:
-          `Failed payment of $${(paymentIntent.amount / 100).toFixed(2)} ${paymentIntent.currency.toUpperCase()}. ` +
-          `Reason: ${paymentIntent.last_payment_error?.message || 'Unknown reason'}.`,
+        description: failureDescription,
         timestamp: new Date(),
       },
     });
