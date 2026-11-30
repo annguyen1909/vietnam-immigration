@@ -220,7 +220,7 @@ export default function FeesPage() {
               <strong>{formatUsd(VIETNAM_GOV_FEE_SINGLE)} single entry</strong> or{' '}
               <strong>{formatUsd(VIETNAM_GOV_FEE_MULTIPLE)} multiple entry</strong>, plus{' '}
               <strong>{formatUsd(VIETNAM_SERVICE_FEE_PER_PAX)} service fee</strong> per passenger.
-              Traveling with others? Groups of 2+ save US$10 per traveler on our service fee,
+              Traveling with others? Groups of 2+ save US$10–US$30 per traveler on our service fee,
               applied automatically. Passport validity should extend at least six months beyond your
               intended arrival date before you apply.
             </p>

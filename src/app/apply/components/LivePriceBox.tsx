@@ -5,7 +5,11 @@ import { VisaType } from '@/types/visa';
 import { getUrgencyFeePerPax, getUrgencyLabel } from '@/lib/urgency';
 import type { UrgencyValue } from '@/types/index';
 import { DEFAULT_SERVICE_FEE } from '@/lib/serviceFee';
-import { GROUP_DISCOUNT_LABEL, getDiscountedServiceFee } from '@/lib/groupDiscount';
+import {
+  GROUP_DISCOUNT_LABEL,
+  getDiscountedServiceFee,
+  getGroupDiscountPerTraveler,
+} from '@/lib/groupDiscount';
 
 interface AddOn {
   addOnId: string;
@@ -210,11 +214,24 @@ export default function LivePriceBox({
             <span>${orderTotal.toFixed(2)}</span>
           </div>
 
-          {passengerCount === 1 && (
+          {passengerCount === 1 ? (
             <div className="rounded-md border border-emerald-200 bg-emerald-50 px-3 py-2 text-xs text-emerald-900">
-              <span className="font-semibold">Group savings:</span> Traveling as 2+ applicants? Save
-              $10 per traveler on our service fee automatically.
+              <span className="font-semibold">Group savings:</span> Traveling with 2+ applicants?
+              Save $10–$30 per traveler on our service fee automatically (bigger savings with each
+              added traveler).
             </div>
+          ) : (
+            groupDiscountPerPax > 0 && (
+              <div className="rounded-md border border-emerald-200 bg-emerald-50 px-3 py-2 text-xs text-emerald-900">
+                <span className="font-semibold">
+                  Saving ${(groupDiscountPerPax * passengerCount).toFixed(2)} total
+                </span>{' '}
+                (${groupDiscountPerPax}/traveler off)
+                {passengerCount < 10
+                  ? ` — add 1 more traveler to save $${getGroupDiscountPerTraveler(passengerCount + 1)}/traveler.`
+                  : ' — maximum $30/traveler group rate unlocked.'}
+              </div>
+            )
           )}
 
           <ul className="mt-3 space-y-1.5 border-t border-gray-100 pt-3 text-xs text-gray-600">
