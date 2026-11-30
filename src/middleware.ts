@@ -617,7 +617,19 @@ export function middleware(request: NextRequest) {
   // We don't handle redirects here to avoid conflicts and prevent redirect loops
   // This middleware only handles: bot detection, rate limiting, and CORS
 
-  return NextResponse.next();
+  const requestHost = (request.headers.get('x-forwarded-host') || request.headers.get('host') || '')
+    .split(',')[0]
+    .split(':')[0]
+    .trim()
+    .toLowerCase();
+  const isVercelAppHost = requestHost.endsWith('.vercel.app');
+
+  const response = NextResponse.next();
+  if (isVercelAppHost) {
+    response.headers.set('X-Robots-Tag', 'noindex, nofollow');
+  }
+
+  return response;
 }
 
 export const config = {
