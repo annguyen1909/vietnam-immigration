@@ -135,9 +135,9 @@ export default function RefundPolicyPage() {
                     </p>
                     <div className="bg-green-50 border border-green-200 rounded-lg p-4">
                       <p className="text-green-800 text-sm">
-                        <strong>Our Guarantee:</strong> If the Vietnamese government denies your
-                        visa application, we will refund 100% of our service fees, without any
-                        questions asked.
+                        <strong>Our Guarantee:</strong> For an eligible refusal, we refund the
+                        service fee actually paid for the refused traveler, after any group
+                        discount. This refund covers the service fee only.
                       </p>
                     </div>
                   </div>
@@ -421,8 +421,8 @@ export default function RefundPolicyPage() {
                 </div>
                 <div className="mt-6 p-4 bg-white rounded-lg">
                   <p className="text-gray-800 font-semibold">
-                    Our Promise: If your visa is denied by Vietnamese authorities, we will refund
-                    100% of our service fees—guaranteed.
+                    For an eligible refusal, we refund the service fee actually paid for that
+                    traveler, after any group discount.
                   </p>
                 </div>
               </div>

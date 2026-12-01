@@ -144,7 +144,7 @@ export default function HelpFloatingBox({ className = '' }: { className?: string
               {check}Transparent pricing, no surprises
             </div>
             <div className="flex items-start gap-2 text-black text-base font-semibold">
-              {check}100% Service Fees Returned if Rejected
+              {check}Service fee refund for eligible refusals
             </div>
             <Link
               href="/apply"
@@ -268,7 +268,7 @@ export default function HelpFloatingBox({ className = '' }: { className?: string
                   {check}Transparent pricing, no surprises
                 </div>
                 <div className="flex items-start gap-2 text-black text-base font-semibold">
-                  {check}100% Service Fees Returned if Rejected
+                  {check}Service fee refund for eligible refusals
                 </div>
                 <Link
                   href="/apply"

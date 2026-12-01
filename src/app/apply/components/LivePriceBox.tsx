@@ -238,7 +238,7 @@ export default function LivePriceBox({
 
             <ul className="mt-3 space-y-1.5 border-t border-gray-100 pt-3 text-xs text-gray-600">
               <li>• Manual form &amp; document formatting check before submission</li>
-              <li>• 100% service fee refund if your visa application is rejected</li>
+              <li>• Service fee refund for eligible refusals</li>
               <li>• 24/7 support via phone, email &amp; WhatsApp</li>
             </ul>
 

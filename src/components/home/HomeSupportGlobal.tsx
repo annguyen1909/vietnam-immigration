@@ -12,7 +12,7 @@ const supportFeatures = [
   },
   {
     title: 'Money-back guarantee',
-    desc: 'Full refund of service fees if your visa application is rejected by the Government of Vietnam.',
+    desc: 'Service fee refund for eligible refusals by the Government of Vietnam.',
   },
 ];
 

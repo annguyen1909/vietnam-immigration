@@ -61,8 +61,7 @@ export default function HomeServicePackage() {
 
           <div className="mt-8 rounded-xl bg-brand-primary px-6 py-5 text-center">
             <p className="font-semibold text-white">
-              Money-back guarantee: full refund of service fees if your visa application is rejected
-              by Vietnamese authorities
+              Service fee refund for eligible refusals
             </p>
             <Link
               href="/apply"

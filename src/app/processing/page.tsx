@@ -109,8 +109,8 @@ const benefits = [
     ),
   },
   {
-    title: 'Money-Back Guarantee',
-    desc: 'Full refund of service fees if your visa application is rejected',
+    title: 'Refund eligibility',
+    desc: 'Service fee refund for eligible refusals',
     icon: (
       <svg className="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
         <path

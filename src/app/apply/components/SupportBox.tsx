@@ -90,7 +90,7 @@ export default function SupportBox() {
           </li>
           <li className="flex items-start font-semibold text-gray-900">
             <CheckIcon className="h-4 w-4 text-green-500 mr-2 mt-0.5 shrink-0" aria-hidden="true" />
-            <span>100% Service Fees Returned if Rejected</span>
+            <span>Service fee refund for eligible refusals</span>
           </li>
         </ul>
       </div>

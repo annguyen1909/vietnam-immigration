@@ -393,7 +393,12 @@ function Step3PaymentContent({
                 </svg>
                 <div className="space-y-0.5">
                   <p className="font-semibold text-emerald-900">
-                    100% service fee refund if your visa application is rejected
+                    If immigration refuses an application, we refund the service fee actually paid
+                    for that traveler after any discount, subject to the refund policy. The refusal
+                    refund covers the service fee only.{' '}
+                    <a href="/refund-policy" className="font-semibold underline">
+                      Refund terms
+                    </a>
                   </p>
                   <p className="text-emerald-800">
                     Manual pre-submission review by our visa specialists · Upload passport photos &

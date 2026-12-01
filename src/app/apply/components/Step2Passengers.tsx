@@ -475,8 +475,7 @@ export default function Step2Passengers({
           </button>
         </div>
         <p className="mt-4 flex items-center justify-center gap-1.5 text-center text-sm font-semibold text-emerald-700">
-          <span aria-hidden>✓</span> Secure checkout · 100% of our service fee refunded if your
-          eVisa is rejected
+          <span aria-hidden>✓</span> Secure checkout · Service fee refund for eligible refusals
         </p>
       </form>
     </div>
