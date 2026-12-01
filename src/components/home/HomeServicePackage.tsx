@@ -60,9 +60,7 @@ export default function HomeServicePackage() {
           </div>
 
           <div className="mt-8 rounded-xl bg-brand-primary px-6 py-5 text-center">
-            <p className="font-semibold text-white">
-              Service fee refund for eligible refusals
-            </p>
+            <p className="font-semibold text-white">Service fee refund for eligible refusals</p>
             <Link
               href="/apply"
               className="mt-4 inline-flex items-center justify-center rounded-lg bg-white px-6 py-3 text-sm font-bold text-brand-primary hover:bg-brand-surface transition"
