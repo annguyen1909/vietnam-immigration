@@ -82,6 +82,7 @@ model Application {
   portName                String?
   accessToken             String?               @unique @db.VarChar(255)
   accessTokenExpiresAt    DateTime?             @db.Timestamp(6)
+  landingSource           String?
   Account                 Account               @relation(fields: [accountId], references: [id])
   Destination             Destination           @relation(fields: [destinationId], references: [id])
   VisaType                VisaType              @relation(fields: [visaTypeId], references: [id])

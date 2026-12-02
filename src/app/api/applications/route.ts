@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { randomUUID } from 'crypto';
 import { prisma } from '@/lib/prisma';
 import { findAccountByEmail, hashPassword, validateSession } from '@/lib/auth';
+import { landingSourceFromRequest } from '@/lib/landingSource';
 import { getServiceFee } from '@/lib/serviceFee';
 import { getDiscountedServiceFee } from '@/lib/groupDiscount';
 import { resolveUrgencyFeePerPax, type UrgencyValue } from '@/lib/urgency';
@@ -143,6 +144,7 @@ export async function POST(request: NextRequest) {
         ...(additionalChargesDetails ? { additionalChargesDetails } : {}),
         portType: portNameValue ? 'Airport' : null,
         portName: portNameValue || null,
+        landingSource: landingSourceFromRequest(request),
         // Initialize passengers with snapshot pricing (discounted service fee for groups)
         Passenger: {
           create: passengerIds.map((id) => ({
