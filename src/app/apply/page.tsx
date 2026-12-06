@@ -650,6 +650,14 @@ export default function ApplyPage() {
                 paymentStatus={applicationData.paymentStatus}
                 applicationStatus={applicationData.status}
                 applicationData={applicationData}
+                onEditStep1={() => {
+                  setClientSecret('');
+                  setCurrentStep(1);
+                }}
+                onEditStep2={() => {
+                  setClientSecret('');
+                  setCurrentStep(2);
+                }}
               />
             </Elements>
           );

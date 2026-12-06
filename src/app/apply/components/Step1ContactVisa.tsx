@@ -659,8 +659,11 @@ export default function Step1ContactVisa({
                 : 'bg-brand-primary hover:bg-brand-primary-dark focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand-primary transform hover:scale-105'
             }`}
           >
-            {isLoading ? 'Processing...' : 'Continue to travelers'}
+            {isLoading ? 'Processing...' : 'Continue to Traveler Details →'}
           </button>
+          <p className="mt-2 text-center text-xs text-gray-500">
+            No payment required yet · Takes under 2 minutes
+          </p>
         </div>
 
         <p className="mt-3 flex items-center justify-center gap-1.5 text-center text-sm font-semibold text-emerald-700">

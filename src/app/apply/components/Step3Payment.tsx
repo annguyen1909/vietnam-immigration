@@ -1,7 +1,13 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
-import { PaymentElement, useStripe, useElements } from '@stripe/react-stripe-js';
+import {
+  Elements,
+  PaymentElement,
+  PaymentMethodMessagingElement,
+  useStripe,
+  useElements,
+} from '@stripe/react-stripe-js';
 import { StripePaymentElementOptions } from '@stripe/stripe-js';
 import { countries } from '@/data/countries';
 import { Stripe, StripeElements } from '@stripe/stripe-js';
@@ -19,6 +25,8 @@ type Step3PaymentProps = {
   paymentStatus?: string;
   applicationStatus?: string;
   applicationData?: ApplicationData;
+  onEditStep1?: () => void;
+  onEditStep2?: () => void;
 };
 
 type BillingDetails = {
@@ -45,6 +53,8 @@ function Step3PaymentContent({
   stripe,
   elements,
   applicationData,
+  onEditStep1,
+  onEditStep2,
 }: Omit<Step3PaymentProps, 'onPaymentSuccess' | 'onContinue'> & {
   stripe: Stripe | null;
   elements: StripeElements | null;
@@ -184,9 +194,35 @@ function Step3PaymentContent({
     layout: 'tabs',
   };
 
+  const payableAmountInCents = Math.round(Math.max(0, applicationData?.total || 0) * 100);
+  const whatsappSupportUrl = `https://wa.me/16266323005?text=${encodeURIComponent(
+    `Hi, I have a question about my Vietnam eVisa application #${applicationId} before paying.`
+  )}`;
+
   return (
     <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6 sm:p-8 md:p-10">
-      <h2 className="text-xl font-semibold text-gray-900 mb-6">Step 3: Secure Payment</h2>
+      <h2 className="text-xl font-semibold text-gray-900 mb-4">Step 3: Secure Payment</h2>
+
+      {/* Payment Options Banner */}
+      <div className="mb-4 rounded-lg border border-blue-200 bg-blue-50/70 px-4 py-2.5 text-xs sm:text-sm text-gray-700">
+        <span className="font-semibold text-gray-900">Secure checkout:</span> Pay with Card, Apple
+        Pay, Google Pay, Link, Amazon Pay, or other eligible payment options shown below.
+      </div>
+
+      {/* Stripe Official BNPL Messaging */}
+      {payableAmountInCents > 0 && stripe && (
+        <div className="mb-4">
+          <Elements stripe={stripe}>
+            <PaymentMethodMessagingElement
+              options={{
+                amount: payableAmountInCents,
+                currency: 'USD',
+                paymentMethodTypes: ['klarna', 'afterpay_clearpay'],
+              }}
+            />
+          </Elements>
+        </div>
+      )}
 
       {/* Show message if Stripe is not available */}
       {!isStripeAvailable ? (
@@ -408,6 +444,33 @@ function Step3PaymentContent({
               </div>
             </div>
 
+            {/* What Happens Right After You Pay */}
+            <div className="mb-4 rounded-xl border border-gray-200 bg-gray-50 p-3.5 text-xs sm:text-sm text-gray-700">
+              <p className="mb-2 font-semibold text-gray-900">What happens right after you pay</p>
+              <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
+                <div>
+                  <p className="font-semibold text-gray-900">1. Instant Receipt</p>
+                  <p className="text-xs text-gray-600">
+                    Email confirmation immediately; appears on statement as{' '}
+                    <strong className="text-gray-900">UNITED EVISA</strong>.
+                  </p>
+                </div>
+                <div>
+                  <p className="font-semibold text-gray-900">2. Upload Docs Anytime</p>
+                  <p className="text-xs text-gray-600">
+                    Add passport &amp; photo in Step 4 right away or later via email / WhatsApp.
+                  </p>
+                </div>
+                <div>
+                  <p className="font-semibold text-gray-900">3. Specialist Review &amp; Filing</p>
+                  <p className="text-xs text-gray-600">
+                    Our visa team checks every detail before filing and emails your approved eVisa
+                    PDF.
+                  </p>
+                </div>
+              </div>
+            </div>
+
             <button
               disabled={isProcessing || !isStripeAvailable}
               id="submit"
@@ -429,6 +492,87 @@ function Step3PaymentContent({
               </div>
             )}
           </form>
+
+          {!paymentSucceeded && (onEditStep1 || onEditStep2) && (
+            <div className="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-gray-200 bg-gray-50 px-4 py-2.5 text-xs text-gray-600">
+              <span>Need to change visa type, dates, or travelers?</span>
+              <div className="flex items-center gap-3">
+                {onEditStep1 && (
+                  <button
+                    type="button"
+                    onClick={onEditStep1}
+                    className="font-semibold text-blue-700 hover:underline"
+                  >
+                    Edit visa &amp; dates
+                  </button>
+                )}
+                {onEditStep2 && (
+                  <button
+                    type="button"
+                    onClick={onEditStep2}
+                    className="font-semibold text-blue-700 hover:underline"
+                  >
+                    Edit travelers
+                  </button>
+                )}
+              </div>
+            </div>
+          )}
+
+          {/* Direct Specialist Contact Box */}
+          <div className="mt-5 rounded-xl border border-gray-200 bg-gray-50 p-4">
+            <p className="text-sm font-semibold text-gray-900">
+              Questions before paying? Talk to a real visa specialist (24/7)
+            </p>
+            <p className="mt-0.5 text-xs text-gray-600">
+              Happy to verify eligibility, explain government vs. service fees, or help with group
+              orders &amp; payment options before you pay.
+            </p>
+            <div className="mt-3 flex flex-wrap gap-2">
+              <a
+                href={whatsappSupportUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-300 bg-emerald-50 px-3 py-1.5 text-xs font-semibold text-emerald-800 shadow-sm transition hover:bg-emerald-100"
+              >
+                WhatsApp +1 626 632 3005
+              </a>
+              <a
+                href="tel:+13232864541"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-gray-300 bg-white px-3 py-1.5 text-xs font-semibold text-gray-800 shadow-sm transition hover:bg-gray-100"
+              >
+                Call +1 (323) 286-4541
+              </a>
+              <a
+                href={`mailto:visa@vietnamemigration.com?subject=${encodeURIComponent(
+                  `Question about application #${applicationId}`
+                )}`}
+                className="inline-flex items-center gap-1.5 rounded-lg border border-gray-300 bg-white px-3 py-1.5 text-xs font-semibold text-gray-800 shadow-sm transition hover:bg-gray-100"
+              >
+                Email visa@vietnamemigration.com
+              </a>
+              <a
+                href="/contact"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-gray-300 bg-white px-3 py-1.5 text-xs font-semibold text-blue-700 shadow-sm transition hover:bg-gray-100"
+              >
+                Contact Form
+              </a>
+            </div>
+          </div>
+
+          <div className="mt-4 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 border-t border-gray-100 pt-4 text-xs text-gray-500">
+            <span>256-bit SSL Encrypted</span>
+            <a
+              href="https://www.trustpilot.com/review/unitedevisa.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-gray-700 underline hover:text-blue-700"
+            >
+              United eVisa on Trustpilot
+            </a>
+          </div>
         </>
       )}
       <style jsx>{`
