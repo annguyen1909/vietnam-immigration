@@ -699,6 +699,23 @@ export default function Step4Documents({
           </p>
         </div>
 
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-emerald-200 bg-emerald-50/70 px-4 py-3 text-xs sm:text-sm text-emerald-950">
+          <span>
+            Having trouble uploading photos on mobile? Send your passport photo directly on
+            WhatsApp.
+          </span>
+          <a
+            href={`https://wa.me/16266323005?text=${encodeURIComponent(
+              `Hi, I want to send passport documents for application #${applicationData.applicationId || ''}.`
+            )}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-semibold text-emerald-800 underline"
+          >
+            WhatsApp +1 626 632 3005
+          </a>
+        </div>
+
         {/* Document Retention Disclaimer */}
         <div className="mt-6 p-4 bg-amber-50 border border-amber-200 rounded-lg">
           <div className="flex items-start">

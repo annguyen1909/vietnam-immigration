@@ -517,7 +517,12 @@ export default function ApplyPage() {
       const response = await fetch('/api/applications', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(completeData),
+        body: JSON.stringify({
+          ...completeData,
+          ...(applicationData.applicationId
+            ? { existingApplicationId: applicationData.applicationId }
+            : {}),
+        }),
       });
 
       const result = await response.json();

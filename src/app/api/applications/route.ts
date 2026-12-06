@@ -45,6 +45,7 @@ export async function POST(request: NextRequest) {
       gender,
       portName,
       urgency,
+      existingApplicationId,
     } = body;
 
     // Validate required fields
@@ -116,10 +117,92 @@ export async function POST(request: NextRequest) {
       });
     }
 
+    const urgencyValue = (typeof urgency === 'string' ? urgency.trim() : '') as UrgencyValue;
+    const candidateExistingId =
+      typeof existingApplicationId === 'string' ? existingApplicationId.trim() : '';
+    if (candidateExistingId) {
+      const existingApp = await prisma.application.findUnique({
+        where: { applicationId: candidateExistingId },
+        include: {
+          Passenger: {
+            orderBy: { createdAt: 'asc' },
+            select: { id: true },
+          },
+        },
+      });
+      if (
+        existingApp &&
+        existingApp.accountId === account.id &&
+        existingApp.paymentStatus !== 'Payment Completed' &&
+        ['Lead Open', 'Waiting for Payment'].includes(existingApp.status)
+      ) {
+        const kept = existingApp.Passenger.slice(0, passengerCount);
+        const toDeleteIds = existingApp.Passenger.slice(passengerCount).map((p) => p.id);
+        const newIds = Array.from({ length: Math.max(0, passengerCount - kept.length) }, () =>
+          randomUUID()
+        );
+        const finalPassengerIds = [...kept.map((p) => p.id), ...newIds];
+        const updatedChargesDetails = buildAdditionalChargesDetails(
+          finalPassengerIds.map((id) => ({ id })),
+          urgencyValue,
+          urgencyFee
+        );
+
+        await prisma.$transaction(async (tx) => {
+          if (toDeleteIds.length > 0) {
+            await tx.passenger.deleteMany({ where: { id: { in: toDeleteIds } } });
+          }
+          for (const p of kept) {
+            await tx.passenger.update({
+              where: { id: p.id },
+              data: {
+                originalGovernmentFee: governmentFeePerPax,
+                originalServiceFee: serviceFeePerPax,
+              },
+            });
+          }
+          if (newIds.length > 0) {
+            await tx.passenger.createMany({
+              data: newIds.map((id) => ({
+                id,
+                applicationId: existingApp.id,
+                originalGovernmentFee: governmentFeePerPax,
+                originalServiceFee: serviceFeePerPax,
+              })),
+            });
+          }
+          await tx.application.update({
+            where: { id: existingApp.id },
+            data: {
+              visaTypeId,
+              passengerCount,
+              stayingStart: stayingStart ? new Date(stayingStart) : null,
+              stayingEnd: stayingEnd ? new Date(stayingEnd) : null,
+              total,
+              urgency: urgencyValue || null,
+              additionalChargesDetails: updatedChargesDetails ?? undefined,
+              portType: portNameValue ? 'Airport' : null,
+              portName: portNameValue || null,
+              updatedAt: new Date(),
+            },
+          });
+        });
+
+        return NextResponse.json({
+          applicationId: existingApp.applicationId,
+          accountId: account.id,
+          status: existingApp.status,
+          total,
+          urgency: urgencyValue,
+          portType: portNameValue ? 'Airport' : null,
+          portName: portNameValue || null,
+          passengerIds: finalPassengerIds,
+        });
+      }
+    }
+
     // 2. Generate the application id in format VN + 6 unique random digits
     const newApplicationId = await generateUniqueApplicationId();
-
-    const urgencyValue = (typeof urgency === 'string' ? urgency.trim() : '') as UrgencyValue;
     const passengerIds = Array.from({ length: passengerCount }, () => randomUUID());
     const additionalChargesDetails = buildAdditionalChargesDetails(
       passengerIds.map((id) => ({ id })),
