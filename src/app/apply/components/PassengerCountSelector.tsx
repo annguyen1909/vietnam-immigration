@@ -19,14 +19,31 @@ export interface PassengerCountSelectorProps {
 }
 
 const QUICK_TIERS = [1, 2, 3, 4, 5, 6] as const;
-const RATE_TABLE_TIERS = [2, 3, 4, 5, 6, 7, 8, 9, 10] as const;
+const RATE_TABLE_TIERS: ReadonlyArray<{ count: number; max?: number; label: string }> = [
+  { count: 2, label: '2 pax' },
+  { count: 3, label: '3 pax' },
+  { count: 4, label: '4 pax' },
+  { count: 5, label: '5 pax' },
+  { count: 6, label: '6 pax' },
+  { count: 7, label: '7 pax' },
+  { count: 8, max: 9, label: '8–9 pax' },
+  { count: 10, max: 11, label: '10–11 pax' },
+  { count: 12, max: 13, label: '12–13 pax' },
+  { count: 14, max: 15, label: '14–15 pax' },
+  { count: 16, max: 17, label: '16–17 pax' },
+  { count: 18, max: 19, label: '18–19 pax' },
+  { count: 20, max: 21, label: '20–21 pax' },
+  { count: 22, max: 23, label: '22–23 pax' },
+  { count: 24, max: 25, label: '24–25 pax' },
+  { count: 26, label: '26+ pax' },
+];
 
 export default function PassengerCountSelector({
   value,
   onChange,
   baseServiceFeeUsd = 69.99,
   min = 1,
-  max = 15,
+  max = 30,
   activeClassName = 'border-[#0A284B] bg-[#0A284B] text-white',
   accentTextClassName = 'text-[#0A284B]',
   focusOutlineClassName = 'focus-visible:outline-[#0A284B]',
@@ -114,7 +131,7 @@ export default function PassengerCountSelector({
               tier === 1
                 ? 'Standard'
                 : isSixPlus && count < 6
-                  ? '-$19 to -$20'
+                  ? '-$19 to -$30'
                   : `-$${tierDiscount}/pax`;
 
             return (
@@ -243,16 +260,21 @@ export default function PassengerCountSelector({
               />
             </svg>
           </summary>
-          <div className="mt-2 grid grid-cols-3 gap-1.5 sm:grid-cols-5">
+          <div className="mt-2 grid grid-cols-2 gap-1.5 sm:grid-cols-4">
             {RATE_TABLE_TIERS.map((tier) => {
-              const tierDiscount = getGroupDiscountPerTraveler(tier);
-              const tierPrice = getDiscountedServiceFee(baseServiceFeeUsd, tier);
-              const isCurrent = tier === 10 ? count >= 10 : count === tier;
+              const tierDiscount = getGroupDiscountPerTraveler(tier.count);
+              const tierPrice = getDiscountedServiceFee(baseServiceFeeUsd, tier.count);
+              const isCurrent =
+                tier.count === 26
+                  ? count >= 26
+                  : tier.max
+                    ? count >= tier.count && count <= tier.max
+                    : count === tier.count;
               return (
                 <button
-                  key={tier}
+                  key={tier.count}
                   type="button"
-                  onClick={() => onChange(tier)}
+                  onClick={() => onChange(tier.count)}
                   className={`rounded border px-2 py-1.5 text-left text-xs transition hover:border-slate-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 ${focusOutlineClassName} ${
                     isCurrent
                       ? 'border-slate-900 bg-white font-semibold'
@@ -260,7 +282,7 @@ export default function PassengerCountSelector({
                   }`}
                 >
                   <span className="block tabular-nums text-slate-900">
-                    {tier === 10 ? '10+ pax' : `${tier} pax`}
+                    {tier.label}
                   </span>
                   <span className="block tabular-nums text-emerald-700">
                     &minus;${tierDiscount} &middot; ${tierPrice.toFixed(2)}

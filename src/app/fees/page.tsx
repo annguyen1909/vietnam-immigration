@@ -220,7 +220,7 @@ export default function FeesPage() {
               <strong>{formatUsd(VIETNAM_GOV_FEE_SINGLE)} single entry</strong> or{' '}
               <strong>{formatUsd(VIETNAM_GOV_FEE_MULTIPLE)} multiple entry</strong>, plus{' '}
               <strong>{formatUsd(VIETNAM_SERVICE_FEE_PER_PAX)} service fee</strong> per passenger.
-              Traveling with others? Groups of 2+ save US$10–US$20 per traveler on our service fee,
+              Traveling with others? Groups of 2+ save US$10–US$30 per traveler on our service fee,
               applied automatically. Passport validity should extend at least six months beyond your
               intended arrival date before you apply.
             </p>
@@ -499,7 +499,7 @@ export default function FeesPage() {
                     type="number"
                     id="passengers"
                     min="1"
-                    max="15"
+                    max="30"
                     value={passengers === 0 ? '' : passengers}
                     onChange={(e) => {
                       const val = e.target.value;
@@ -507,13 +507,13 @@ export default function FeesPage() {
                         setPassengers(0);
                       } else {
                         const num = parseInt(val);
-                        setPassengers(Math.max(1, Math.min(15, num)));
+                        setPassengers(Math.max(1, Math.min(30, num)));
                       }
                     }}
                     onBlur={(e) => {
                       if (e.target.value === '' || parseInt(e.target.value) < 1) {
                         setPassengers(1);
-                      } else if (parseInt(e.target.value) > 15) {
+                      } else if (parseInt(e.target.value) > 30) {
                         setPassengers(15);
                       }
                     }}
