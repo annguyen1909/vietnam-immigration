@@ -219,7 +219,7 @@ export default function LivePriceBox({
             {passengerCount === 1 ? (
               <div className="rounded-md border border-emerald-200 bg-emerald-50 px-3 py-2 text-xs text-emerald-900">
                 <span className="font-semibold">Group savings:</span> Traveling with 2+ applicants?
-                Save $10–$30 per traveler on our service fee automatically (bigger savings with each
+                Save $10–$20 per traveler on our service fee automatically (bigger savings with each
                 added traveler).
               </div>
             ) : (
@@ -231,7 +231,7 @@ export default function LivePriceBox({
                   (${groupDiscountPerPax}/traveler off)
                   {passengerCount < 10
                     ? ` — add 1 more traveler to save $${getGroupDiscountPerTraveler(passengerCount + 1)}/traveler.`
-                    : ' — maximum $30/traveler group rate unlocked.'}
+                    : ' — maximum $20/traveler group rate unlocked.'}
                 </div>
               )
             )}

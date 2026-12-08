@@ -114,7 +114,7 @@ export default function PassengerCountSelector({
               tier === 1
                 ? 'Standard'
                 : isSixPlus && count < 6
-                  ? '-$24 to -$30'
+                  ? '-$19 to -$20'
                   : `-$${tierDiscount}/pax`;
 
             return (
