@@ -17,7 +17,7 @@ faq:
   - question: What if I make a mistake after paying for my Vietnam eVisa?
     answer: Corrections after payment are limited. Contact support with your reference number before submitting a duplicate paid application. Serious typos in name, passport number, or date of birth often require a new filing.
   - question: Do children need separate Vietnam eVisa applications?
-    answer: Yes. Each traveler normally needs their own authorization. Many assisted flows accept up to 15 passengers in one group submission—see our family and minors guides for infant photo rules and guardian details.
+    answer: Yes. Each traveler normally needs their own authorization. Many assisted flows accept up to 30 passengers in one group submission—see our family and minors guides for infant photo rules and guardian details.
   - question: How much does it cost to apply for Vietnam eVisa online in 2026?
     answer: On our portal, total cost includes a Government & Admin Fee ($25 single-entry or $50 multiple-entry for standard 90-day products), a $69.99 service fee per passenger, and any optional urgent processing you select. The Government & Admin Fee includes the official government eVisa charge listed on the Vietnam government portal, together with administrative handling charges. Our service fee is charged separately. Confirm the exact total at checkout before you pay.
   - question: Why apply for a Vietnam eVisa through vietnamemigration.com?
@@ -137,7 +137,7 @@ Enter your **email**, phone number, and lead traveler name on the contact sectio
 
 - **Arrival date** and **departure date** (must fit the maximum stay for your visa type)
 - **Processing speed** (standard, Urgent, or Super Urgent when available)
-- **Number of passengers** (up to 15 in one group submission on our flow)
+- **Number of passengers** (up to 30 in one group submission on our flow)
 
 **Entry port note:** Our form does **not** ask you to pick an entry port during application. The authorized port appears on your **approved eVisa PDF** after processing. Know your landing airport or border crossing anyway—you must verify it matches your ticket before you fly. Details: [Vietnam eVisa entry ports](/blog/vietnam-evisa-approved-entry-ports-2026).
 
@@ -240,7 +240,7 @@ Full list with airport scenarios: [10 Vietnam eVisa mistakes to avoid](/blog/vie
 
 ## Families, groups, and tour parties
 
-Applying for children or a tour group? Many flows accept **up to 15 travelers** in one submission with a shared contact email.
+Applying for children or a tour group? Many flows accept **up to 30 travelers** in one submission with a shared contact email.
 
 - Each traveler—including infants—needs **their own authorization**
 - Use each child's **own passport** data, not a parent's name in place of the child
@@ -324,7 +324,7 @@ Corrections after payment are limited. Contact support with your reference numbe
 
 ### Do children need separate Vietnam eVisa applications?
 
-Yes. Each traveler normally needs their own authorization. Group flows can bundle up to 15 passengers in one submission—see [Vietnam eVisa for families and minors](/blog/vietnam-evisa-for-minors-families-2026).
+Yes. Each traveler normally needs their own authorization. Group flows can bundle up to 30 passengers in one submission—see [Vietnam eVisa for families and minors](/blog/vietnam-evisa-for-minors-families-2026).
 
 ### How much does it cost to apply for Vietnam eVisa online?
 

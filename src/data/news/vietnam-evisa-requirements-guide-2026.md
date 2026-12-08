@@ -177,7 +177,7 @@ Use our [Vietnam eVisa mistakes checklist](/blog/vietnam-evisa-common-mistakes-2
 
 Children and infants generally need their own travel authorization. Do not assume a child is covered by a parent's eVisa simply because the family travels together.
 
-Our [/apply](/apply) form takes up to 15 travelers in one application, so a family can check out once. Prepare each passenger's passport details, portrait photo, and travel information before starting. If one child's photo fails or one passport number is wrong, the group can still be delayed. Families should apply earlier than solo travelers because there are more fields to check.
+Our [/apply](/apply) form takes up to 30 travelers in one application, so a family can check out once. Prepare each passenger's passport details, portrait photo, and travel information before starting. If one child's photo fails or one passport number is wrong, the group can still be delayed. Families should apply earlier than solo travelers because there are more fields to check.
 
 At the airport, carry a birth certificate copy if a child's surname differs from the accompanying parent's, and a parental consent letter if only one parent is traveling—airlines may ask for it.
 

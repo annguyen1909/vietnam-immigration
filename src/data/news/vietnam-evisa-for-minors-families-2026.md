@@ -6,14 +6,14 @@ dateModified: '2026-10-22'
 author: 'Vietnam eVisa Assistance Team'
 image: '/img/blog/photos/vietnam-evisa-approved-entry-ports-2026.jpg'
 imageAlt: 'Families with children waiting at a Vietnam international airport boarding gate'
-excerpt: 'Complete 2026 guide to Vietnam eVisas for children, infants, and family groups—separate passport rules, group filing for up to 15 travelers, photos, fees, guardianship documents, immigration tips, and common family mistakes.'
+excerpt: 'Complete 2026 guide to Vietnam eVisas for children, infants, and family groups—separate passport rules, group filing for up to 30 travelers, photos, fees, guardianship documents, immigration tips, and common family mistakes.'
 tags: ['visa', 'family', '2026']
 section: 'Visa Guides'
 faq:
   - question: Does a baby need a Vietnam eVisa?
     answer: If the infant has their own passport, they normally need their own eVisa—even as a lap child on the airline ticket. Visa-exempt nationalities may have different rules. Confirm on our eligibility checker before you fly.
   - question: Can I apply for my whole family in one Vietnam eVisa application?
-    answer: Many assisted flows accept up to 15 passengers in one payment session. Each traveler still uploads individual passport scans and portrait photos with their own passport data. Larger groups file several applications with the same entry port, dates, and visa type.
+    answer: Many assisted flows accept up to 30 passengers in one payment session. Each traveler still uploads individual passport scans and portrait photos with their own passport data. Larger groups file several applications with the same entry port, dates, and visa type.
   - question: Do children pay the same Vietnam eVisa government fee as adults?
     answer: Government fees follow visa type ($25 single entry / $50 multiple entry for standard 90-day products), not age. Budget the same per-passport government fee plus service fee unless you choose different visa types per traveler.
   - question: What documents should parents carry for children at Vietnam immigration?
@@ -92,7 +92,7 @@ Families filing through **vietnamemigration.com** get one structured checkout: g
 
 | What [/apply](/apply) gives families   | Why it helps                                                        |
 | -------------------------------------- | ------------------------------------------------------------------- |
-| **Group checkout up to 15 passengers** | One payment session, shared contact email                           |
+| **Group checkout up to 30 passengers** | One payment session, shared contact email                           |
 | **Document checks per child**          | Catches infant photo and passport scan issues early                 |
 | **Support thread**                     | One reference to track if any passenger needs a correction          |
 | **Aligned entry data**                 | Same travel dates and consistent passenger details across the group |
@@ -103,7 +103,7 @@ Assisted family filing tends to help when you are managing **three or more passp
 
 ## One application, multiple passengers: how group filing works
 
-Our [/apply](/apply) flow supports **group submissions of up to 15 travelers** in one payment session—one of the simplest ways to **apply for a visa** for every family member at once. That simplifies family logistics without changing the official rule that **each passenger is a separate immigration record**.
+Our [/apply](/apply) flow supports **group submissions of up to 30 travelers** in one payment session—one of the simplest ways to **apply for a visa** for every family member at once. That simplifies family logistics without changing the official rule that **each passenger is a separate immigration record**.
 
 **Benefits of group filing:**
 
@@ -126,7 +126,7 @@ Each passenger uploads **individual passport bio scans and portraits**. Each chi
 ### Larger groups, late additions, and mixed passports
 
 - **Not just relatives:** Friends, tour groups, or colleagues on the same itinerary can share one checkout.
-- **More than 15 travelers:** Split the group into several applications and use the same entry port, dates, and visa type on each. Keep every reference number together so support can trace the whole party.
+- **More than 30 travelers:** Split the group into several applications and use the same entry port, dates, and visa type on each. Keep every reference number together so support can trace the whole party.
 - **Adding someone after submission:** A submitted application cannot take extra travelers. The late addition files a new application with their own documents and fees, matching the rest of the family's port and dates.
 - **Mixed nationalities:** One checkout can hold different passport countries, but each traveler's eligibility and visa options follow their own passport.
 
@@ -297,7 +297,7 @@ Anyone under **18** is a minor under Vietnamese law, so plan consent documents f
 
 ### Multi-generational trips (grandparents + parents + kids)
 
-Up to 15 passengers can share one group checkout, but **each generation** needs individual uploads. Grandparents filing for grandchildren should carry consent naming them as traveling guardians.
+Up to 30 passengers can share one group checkout, but **each generation** needs individual uploads. Grandparents filing for grandchildren should carry consent naming them as traveling guardians.
 
 ### Long family stays beyond 90 days
 
@@ -376,7 +376,7 @@ With their own passport, usually yes—even as a lap child. Confirm nationality 
 
 ### Can the whole family apply together?
 
-Yes—up to 15 passengers in one session on our flow, with individual uploads per traveler. Larger groups split into several applications with matching port, dates, and visa type.
+Yes—up to 30 passengers in one session on our flow, with individual uploads per traveler. Larger groups split into several applications with matching port, dates, and visa type.
 
 ### Can I add a child after submitting the family application?
 

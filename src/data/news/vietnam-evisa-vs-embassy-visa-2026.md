@@ -90,7 +90,7 @@ Walkthrough: [how to apply for a Vietnam eVisa online](/blog/how-to-apply-vietna
 
 - Holidaymakers and first-time visitors
 - Conference attendees and short client meetings
-- Families applying together (up to 15 passengers on our group flow)
+- Families applying together (up to 30 passengers on our group flow)
 - Regional tourists entering via **SGN**, **HAN**, **DAD**, or approved land gates
 - Travelers with **7–14+ days** before departure (or urgent tiers if tighter)
 

@@ -189,7 +189,7 @@ export default function ApplyPage() {
       }
       if (passengersParam) {
         const num = parseInt(passengersParam, 10);
-        if (!isNaN(num) && num >= 1 && num <= 15 && applicationData.passengerCount === 1) {
+        if (!isNaN(num) && num >= 1 && num <= 30 && applicationData.passengerCount === 1) {
           setApplicationData((prev) => ({ ...prev, passengerCount: num }));
         }
       }

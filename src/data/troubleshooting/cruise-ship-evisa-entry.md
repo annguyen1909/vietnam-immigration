@@ -46,7 +46,7 @@ Your **Vietnam cruise** is booked—but your **eVisa lists the wrong port**, you
 | Can I enter at any cruise port?    | **No**—only designated seaports/airports matching your approved eVisa                   |
 | Fly-cruise via Hanoi/SGN then ship?| First entry port must match eVisa—select the **arrival airport** first                  |
 | Exit Vietnam and return on cruise? | Choose **90-day Multiple Entry ($50 govt fee)** if exiting to another country & returning|
-| Traveling with family or group?    | Submit **up to 15 passengers in one checkout** on [/apply](/apply)                      |
+| Traveling with family or group?    | Submit **up to 30 passengers in one checkout** on [/apply](/apply)                      |
 | Cost & refund protection?          | **$25** single / **$50** multiple govt fee + **$69.99** service fee (100% service fee refund if rejected) |
 
 ## Approved Vietnam cruise seaports and airports (verify on your PDF)
@@ -114,10 +114,10 @@ Cruise-organized **closed-loop excursions** sometimes use group handling—**ind
 
 If rejected: [rejection reapply guide](/troubleshooting/evisa-rejected-reapply).
 
-## How to apply correctly as a cruise passenger (1 to 15 travelers)
+## How to apply correctly as a cruise passenger (1 to 30 travelers)
 
 1. **Get official port name** from your cruise line in writing (for example, Hon Gai Seaport, Chan May Seaport, Da Nang Seaport, Nha Trang Seaport, Vung Tau / Ho Chi Minh City Seaport, or Duong Dong Seaport)
-2. **Select that port** (or matching arrival airport if fly-cruise) on [/apply](/apply) — you can include **up to 15 family or cruise group members in one checkout** (see our [family & group eVisa guide](/blog/vietnam-evisa-for-minors-families-2026))
+2. **Select that port** (or matching arrival airport if fly-cruise) on [/apply](/apply) — you can include **up to 30 family or cruise group members in one checkout** (see our [family & group eVisa guide](/blog/vietnam-evisa-for-minors-families-2026))
 3. **Choose multiple entry ($50 govt fee)** if your itinerary exits Vietnam waters to Thailand, Cambodia, Singapore, China, or Hong Kong and re-enters Vietnam later
 4. **Upload compliant photo & passport scan**—our team reviews every passenger's documents before filing ([photo requirements](/blog/vietnam-evisa-photo-requirements-2026))
 5. **Apply 7–14 days before embarkation** when possible (standard **$69.99** service fee per passenger includes document verification and a **100% service fee refund if rejected**; Urgent and Super Urgent options available on [/fees](/fees))

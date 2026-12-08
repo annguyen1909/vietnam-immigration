@@ -78,7 +78,7 @@ To apply for a Vietnam eVisa, you will need:
 - A valid email address to receive your eVisa
 - Travel itinerary (flight details, accommodation booking)
 
-Note: Children also need visa applications. Families or groups can apply for up to 15 passengers in a single application.`,
+Note: Children also need visa applications. Families or groups can apply for up to 30 passengers in a single application.`,
   },
   {
     question: 'What are some travel tips for visiting Vietnam?',

@@ -496,7 +496,7 @@ export default async function CountryRequirementPage({ params }: PageProps) {
                     <strong>Tip:</strong> Double-check all information before submitting your
                     application to avoid delays. Processing typically takes{' '}
                     {VIETNAM_PROCESSING_TIME}. Note that children also need visa applications, and
-                    families or groups can apply for up to 15 passengers in a single application.
+                    families or groups can apply for up to 30 passengers in a single application.
                   </p>
                 </div>
                 {countryData.customApplicationGuide && (
@@ -860,7 +860,7 @@ export default async function CountryRequirementPage({ params }: PageProps) {
                 <div className="space-y-4">
                   <Accordion title={`What types of Vietnam eVisas are available?`}>
                     <ReactMarkdown>
-                      {`${getVietnamVisaTypesFaqMarkdown({ includeProcessingNote: true })} Families or groups can apply for up to 15 passengers in a single application. Children also need visa applications.`}
+                      {`${getVietnamVisaTypesFaqMarkdown({ includeProcessingNote: true })} Families or groups can apply for up to 30 passengers in a single application. Children also need visa applications.`}
                     </ReactMarkdown>
                   </Accordion>
                   <Accordion

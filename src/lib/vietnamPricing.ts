@@ -104,7 +104,7 @@ export function getVietnamVisaTypesFaqAnswer(): string {
 
 Processing time: All Vietnam eVisas are typically processed ${VIETNAM_PROCESSING_TIME}.
 
-Note: Families or groups can apply for up to 15 passengers in a single application. Children also need visa applications.
+Note: Families or groups can apply for up to 30 passengers in a single application. Children also need visa applications.
 
 See [Visa Types & Fees](/fees) for more details.`;
 }

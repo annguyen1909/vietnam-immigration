@@ -48,7 +48,7 @@ export const countryVisaContent: { [key: string]: CountryVisaContentEntry & { de
         },
         {
           q: 'Do children need a visa?',
-          a: 'Yes, all travelers including children need a visa application. Families or groups can apply for up to 15 passengers in a single application.',
+          a: 'Yes, all travelers including children need a visa application. Families or groups can apply for up to 30 passengers in a single application.',
         },
         {
           q: 'How do I check my visa status?',
@@ -316,7 +316,7 @@ export const sharedFaqs = [
   },
   {
     q: 'Do children from {country} need a visa?',
-    a: `Yes, **every traveler** from {country}—including infants and children—must have their own e-Visa to enter Vietnam.\n\n- Children must be included in the application process and have their own passport or be listed on a parent's passport (if allowed by your country).\n- Group or family applications are available for up to 15 passengers in a single application to simplify the process for families traveling together.\n\nIf you have questions about applying for children, our support team is available 24/7 to assist you.`,
+    a: `Yes, **every traveler** from {country}—including infants and children—must have their own e-Visa to enter Vietnam.\n\n- Children must be included in the application process and have their own passport or be listed on a parent's passport (if allowed by your country).\n- Group or family applications are available for up to 30 passengers in a single application to simplify the process for families traveling together.\n\nIf you have questions about applying for children, our support team is available 24/7 to assist you.`,
   },
   {
     q: 'How do {citizen} check their visa status?',
