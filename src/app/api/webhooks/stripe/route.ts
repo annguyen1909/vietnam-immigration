@@ -5,6 +5,8 @@ import { getApplicationOrderTotal } from '@/lib/applicationTotal';
 import { sendEmail } from '@/lib/email';
 import { getStripe } from '@/lib/stripe';
 
+const SITE_ORIGIN = 'Vietnam Local Site';
+
 export async function POST(request: NextRequest) {
   const body = await request.text();
   const sig = request.headers.get('stripe-signature');
@@ -62,6 +64,7 @@ async function handlePaymentSuccess(paymentIntent: Stripe.PaymentIntent) {
         Account: {
           select: {
             email: true,
+            websiteCreatedAt: true,
           },
         },
         Passenger: true,
@@ -71,6 +74,13 @@ async function handlePaymentSuccess(paymentIntent: Stripe.PaymentIntent) {
 
     if (!application) {
       console.error(`Webhook Error: Application not found for applicationId: ${applicationId}`);
+      return;
+    }
+
+    if (application.Account?.websiteCreatedAt !== SITE_ORIGIN) {
+      console.log(
+        `Webhook Info: Ignoring payment success for ${applicationId} (site: ${application.Account?.websiteCreatedAt ?? 'unknown'}).`
+      );
       return;
     }
 
@@ -255,11 +265,19 @@ async function handlePaymentFailure(paymentIntent: Stripe.PaymentIntent) {
   try {
     const application = await prisma.application.findUnique({
       where: { applicationId },
+      include: { Account: { select: { websiteCreatedAt: true } } },
     });
 
     if (!application) {
       console.error(
         `Webhook Error: Application not found for failed payment, applicationId: ${applicationId}`
+      );
+      return;
+    }
+
+    if (application.Account?.websiteCreatedAt !== SITE_ORIGIN) {
+      console.log(
+        `Webhook Info: Ignoring payment failure for ${applicationId} (site: ${application.Account?.websiteCreatedAt ?? 'unknown'}).`
       );
       return;
     }
