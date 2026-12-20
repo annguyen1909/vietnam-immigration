@@ -90,7 +90,7 @@ export default function RefundPolicyPage() {
                   <li>• Service fees if visa is denied</li>
                   <li>• Processing mistakes on our part</li>
                   <li>• Technical problems preventing processing</li>
-                  <li>• Change of mind (before processing commences)</li>
+                  <li>• Change of mind (before processing commences, minus a US$7.99 transaction fee)</li>
                 </ul>
               </div>
               <div className="bg-white rounded-lg shadow-sm border p-6">
@@ -114,6 +114,7 @@ export default function RefundPolicyPage() {
                   <li>• The official government charge once submitted to the authority</li>
                   <li>• Authorized applications</li>
                   <li>• Change of mind after processing commences</li>
+                  <li>• US$7.99 transaction fee on voluntary change-of-mind cancellations</li>
                   <li>• Incomplete applications</li>
                 </ul>
               </div>
@@ -238,6 +239,23 @@ export default function RefundPolicyPage() {
                       <li>Government system maintenance and support</li>
                     </ul>
                   </div>
+
+                  <div>
+                    <h3 className="text-xl font-semibold text-red-700 mb-3">
+                      2.2 Change of Mind &amp; Transaction Fee
+                    </h3>
+                    <p className="text-gray-800 mb-3">
+                      <strong>Before Processing Commences:</strong> Change-of-mind refunds
+                      requested before we begin reviewing your documents or processing your
+                      application are available minus a non-refundable{' '}
+                      <strong>US$7.99 transaction fee</strong> per order to cover payment gateway
+                      and processing costs.
+                    </p>
+                    <p className="text-gray-800">
+                      <strong>After Processing Commences:</strong> No refund is available if you
+                      change your travel plans after processing has started.
+                    </p>
+                  </div>
                 </div>
               </section>
 
@@ -292,8 +310,9 @@ export default function RefundPolicyPage() {
                         original payment method utilized
                       </li>
                       <li>
-                        <strong>Processing Fees:</strong> May apply to refunds depending on payment
-                        method
+                        <strong>Processing Fees:</strong> Voluntary change-of-mind cancellations
+                        before processing commences are subject to a non-refundable US$7.99
+                        transaction fee per order
                       </li>
                       <li>
                         <strong>Bank Processing:</strong> Extra time may be needed by your bank or

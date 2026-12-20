@@ -431,7 +431,9 @@ function Step3PaymentContent({
                   <p className="font-semibold text-emerald-900">
                     If immigration refuses an application, we refund the service fee actually paid
                     for that traveler after any discount, subject to the refund policy. The refusal
-                    refund covers the service fee only.{' '}
+                    refund covers the service fee only. Voluntary change-of-mind cancellations
+                    requested before processing commences are subject to a non-refundable US$7.99
+                    transaction fee.{' '}
                     <a href="/refund-policy" className="font-semibold underline">
                       Refund terms
                     </a>

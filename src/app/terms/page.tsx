@@ -372,8 +372,10 @@ export default function TermsPage() {
                         approval letter has been dispatched
                       </li>
                       <li>
-                        <strong>Change of Mind:</strong> No refunds granted if you alter your travel
-                        arrangements after processing has commenced
+                        <strong>Change of Mind:</strong> Cancellations requested before processing
+                        commences are subject to a non-refundable US$7.99 transaction fee per order
+                        to cover payment processing costs; no refunds granted if you alter your
+                        travel arrangements after processing has commenced
                       </li>
                       <li>
                         <strong>Incomplete Applications:</strong> Refunds are not provided if you do
