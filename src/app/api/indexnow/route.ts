@@ -1,7 +1,5 @@
 import { NextResponse } from 'next/server';
-import sitemap from '@/app/sitemap';
-import { countries } from '@/data/countries';
-import { countryNameToSlug } from '@/lib/countrySlug';
+import { getBingSitemapEntries } from '@/lib/bingSitemap';
 
 export const dynamic = 'force-dynamic';
 
@@ -16,24 +14,44 @@ export async function GET(request: Request) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
   }
 
-  const entries = await sitemap();
+  const entries = getBingSitemapEntries();
+  if (entries.length < 20) {
+    console.error(`[indexnow] sitemap returned only ${entries.length} URLs`);
+    return NextResponse.json(
+      { error: 'sitemap_too_small', count: entries.length },
+      { status: 500 }
+    );
+  }
+
   const { host, origin } = new URL(entries[0].url);
-  const sitemapUrls = entries.map((entry) => entry.url).filter((url) => new URL(url).host === host);
-  const allCountryUrls = countries.map(
-    (country) => `${origin}/check-requirement/${countryNameToSlug(country.name)}`
+  const urlList = [
+    ...new Set(entries.map((entry) => entry.url).filter((url) => new URL(url).host === host)),
+  ];
+
+  let response: Response;
+  try {
+    response = await fetch('https://api.indexnow.org/indexnow', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json; charset=utf-8' },
+      body: JSON.stringify({
+        host,
+        key: INDEXNOW_KEY,
+        keyLocation: `${origin}/${INDEXNOW_KEY}.txt`,
+        urlList,
+      }),
+      signal: AbortSignal.timeout(15_000),
+    });
+  } catch (error) {
+    console.error('[indexnow] request failed', error);
+    return NextResponse.json({ error: 'indexnow_request_failed' }, { status: 502 });
+  }
+
+  const body = (await response.text()).slice(0, 500);
+  (response.status === 200 ? console.log : console.warn)(
+    `[indexnow] status=${response.status} submitted=${urlList.length} body=${body}`
   );
-  const urlList = [...new Set([...sitemapUrls, ...allCountryUrls])];
-
-  const response = await fetch('https://api.indexnow.org/indexnow', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json; charset=utf-8' },
-    body: JSON.stringify({
-      host,
-      key: INDEXNOW_KEY,
-      keyLocation: `${origin}/${INDEXNOW_KEY}.txt`,
-      urlList,
-    }),
-  });
-
-  return NextResponse.json({ status: response.status, submitted: urlList.length });
+  return NextResponse.json(
+    { status: response.status, submitted: urlList.length, body },
+    { status: response.ok ? 200 : 502 }
+  );
 }
