@@ -281,9 +281,7 @@ export default function PassengerCountSelector({
                       : 'border-gray-200 bg-white/80'
                   }`}
                 >
-                  <span className="block tabular-nums text-slate-900">
-                    {tier.label}
-                  </span>
+                  <span className="block tabular-nums text-slate-900">{tier.label}</span>
                   <span className="block tabular-nums text-emerald-700">
                     &minus;${tierDiscount} &middot; ${tierPrice.toFixed(2)}
                   </span>

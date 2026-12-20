@@ -90,7 +90,9 @@ export default function RefundPolicyPage() {
                   <li>• Service fees if visa is denied</li>
                   <li>• Processing mistakes on our part</li>
                   <li>• Technical problems preventing processing</li>
-                  <li>• Change of mind (before processing commences, minus a US$7.99 transaction fee)</li>
+                  <li>
+                    • Change of mind (before processing commences, minus a US$7.99 transaction fee)
+                  </li>
                 </ul>
               </div>
               <div className="bg-white rounded-lg shadow-sm border p-6">
@@ -245,11 +247,10 @@ export default function RefundPolicyPage() {
                       2.2 Change of Mind &amp; Transaction Fee
                     </h3>
                     <p className="text-gray-800 mb-3">
-                      <strong>Before Processing Commences:</strong> Change-of-mind refunds
-                      requested before we begin reviewing your documents or processing your
-                      application are available minus a non-refundable{' '}
-                      <strong>US$7.99 transaction fee</strong> per order to cover payment gateway
-                      and processing costs.
+                      <strong>Before Processing Commences:</strong> Change-of-mind refunds requested
+                      before we begin reviewing your documents or processing your application are
+                      available minus a non-refundable <strong>US$7.99 transaction fee</strong> per
+                      order to cover payment gateway and processing costs.
                     </p>
                     <p className="text-gray-800">
                       <strong>After Processing Commences:</strong> No refund is available if you
