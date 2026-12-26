@@ -1,9 +1,9 @@
 ---
-title: Vietnam eVisa Payment Failed? Fix Before You Fly
-description: Vietnam eVisa payment not working or card declined? Fix billing, VPN, and gateway errors with clear steps to avoid boarding issues.
+title: 'Vietnam eVisa Payment Failed or Shows Unpaid (2026)? Fix Now'
+description: 'Vietnam eVisa payment declined or still showing unpaid after paying? Fix gateway errors, avoid duplicate fees & complete your eVisa safely.'
 slug: payment-failed
 date: 2026-05-20
-updated: 2026-05-25
+updated: 2026-12-26
 index: true
 priority: 0.9
 howToTotalTime: PT2H

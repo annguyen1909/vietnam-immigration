@@ -17,6 +17,11 @@ const MERGED_GUIDE_REDIRECTS = [
   ['/faq/children-visa-vietnam', '/blog/vietnam-evisa-for-minors-families-2026'],
   ['/faq/family-group-vietnam-evisa', '/blog/vietnam-evisa-for-minors-families-2026'],
   ['/faq/cruise-passenger-visa-vietnam', '/troubleshooting/cruise-ship-evisa-entry'],
+  ['/blog/family-friendly-vietnam-2026', '/blog/vietnam-evisa-for-minors-families-2026'],
+  ['/blog/vietnam-currency-exchange-guide-2026', '/fees'],
+  ['/blog/hidden-gems-vietnam-2026', '/blog/vietnam-evisa-approved-entry-ports-2026'],
+  ['/blog/vietnam-evisa-appr', '/blog/vietnam-evisa-approved-entry-ports-2026'],
+  ['/blog/vietnam-evis', '/blog/vietnam-evisa-requirements-guide-2026'],
 ];
 
 /** @type {import('next').NextConfig} */

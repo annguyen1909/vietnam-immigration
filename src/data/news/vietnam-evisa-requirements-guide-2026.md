@@ -1,12 +1,12 @@
 ---
-title: 'Vietnam eVisa Requirements 2026: Full Checklist'
+title: 'Vietnam eVisa Requirements (2026): 90-Day Checklist & Fees'
 slug: 'vietnam-evisa-requirements-guide-2026'
 date: '2026-02-01'
-dateModified: '2026-10-21'
+dateModified: '2026-12-26'
 author: 'Vietnam eVisa Assistance Team'
 image: '/img/blog/photos/vietnam-evisa-requirements-guide-2026.jpg'
 imageAlt: 'Traveler reviewing Vietnam eVisa requirements 2026 before applying online'
-excerpt: 'Vietnam eVisa requirements 2026 explained: 90-day tourist visa rules, documents, photo standards, fees, processing time, entry ports, and US/UK/Australian traveler notes.'
+excerpt: 'Full 2026 Vietnam eVisa checklist: 6-month passport rule, 4x6 photo, $25/$50 fees, 90-day validity, entry ports & exemptions for US/UK/India travelers.'
 tags: ['visa', 'requirements', '2026']
 section: 'Visa Guides'
 faq:

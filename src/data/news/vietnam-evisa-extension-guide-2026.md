@@ -1,12 +1,12 @@
 ---
-title: 'Vietnam eVisa Extension 2026: Rules, Costs, Process & Safer Alternatives'
+title: 'Vietnam eVisa Extension (2026): Can You Extend? Rules & Cost'
 slug: vietnam-evisa-extension-guide-2026
 date: '2026-02-14'
-dateModified: '2026-06-18'
+dateModified: '2026-12-26'
 author: 'Vietnam eVisa Assistance Team'
 image: '/img/blog/photos/vietnam-evisa-extension-guide-2026.jpg'
 imageAlt: 'Dragon Bridge over the Han River with the Da Nang skyline, Vietnam'
-excerpt: 'Can you extend a Vietnam eVisa in 2026? Where in-country extensions are handled, typical costs in VND, step-by-step NA5 process, overstay risks, and when to apply for a longer eVisa upfront instead.'
+excerpt: 'Can you extend a Vietnam eVisa inside Vietnam in 2026? Check official NA5 rules, border-run alternatives, overstay fines & 90-day eVisa options.'
 tags: ['visa', 'extension', '2026']
 section: 'Visa Guides'
 faq:

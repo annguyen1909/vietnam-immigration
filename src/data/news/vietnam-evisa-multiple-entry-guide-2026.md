@@ -1,12 +1,12 @@
 ---
-title: 'Vietnam Multiple Entry e-Visa 2026 - Ultimate 90-Day Guide'
+title: 'Vietnam Multiple Entry eVisa (2026): 90-Day Validity & $50 Fee'
 slug: vietnam-evisa-multiple-entry-guide-2026
 date: '2026-03-05'
-dateModified: '2026-06-29'
+dateModified: '2026-12-26'
 author: 'Vietnam eVisa Assistance Team'
 image: '/img/blog/photos/vietnam-evisa-multiple-entry-guide-2026.jpg'
 imageAlt: 'Aircraft at Tan Son Nhat International Airport terminal with travelers re-entering Vietnam'
-excerpt: 'Vietnam multiple-entry eVisa 2026: when single entry fails, real travel plan examples, $25 vs $50 visa fees, how long visas stay valid, re-entry checks at the border, and mistakes that block your second crossing.'
+excerpt: 'Yes — Vietnam Multiple Entry eVisa stays valid up to 90 days ($50 gov fee) in 2026. Check validity start date, re-entry rules, ports & apply online.'
 tags: ['visa', 'requirements', '2026']
 section: 'Visa Guides'
 faq:

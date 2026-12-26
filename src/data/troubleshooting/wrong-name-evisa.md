@@ -1,9 +1,9 @@
 ---
-title: 'Wrong Name or Date of Birth on Vietnam eVisa? How to Fix It'
-description: 'Fix a misspelled name, missing middle name, or wrong date of birth on your Vietnam eVisa—what airlines check, the DD/MM/YYYY trap, and when you need a new application.'
+title: 'Wrong Name or DOB on Vietnam eVisa (2026)? Airline Rules & Fix'
+description: 'Misspelled name, missing middle name, or swapped DD/MM/YYYY date of birth on your Vietnam eVisa? See what airlines reject & when to reapply fast.'
 slug: wrong-name-evisa
 date: '2026-06-21'
-updated: '2026-10-21'
+updated: '2026-12-26'
 priority: 0.95
 faq:
   - question: Can I travel if my Vietnam eVisa has a wrong name or date of birth?

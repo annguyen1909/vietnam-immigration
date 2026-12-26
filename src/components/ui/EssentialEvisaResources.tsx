@@ -73,9 +73,9 @@ export default function EssentialEvisaResources({
     },
     {
       href: '/blog/vietnam-evisa-for-minors-families-2026',
-      anchor: 'Family & Group Filing (Up to 15)',
+      anchor: 'Family & Group Filing (Up to 30)',
       description:
-        'Apply for adults, children, and infants in one shared checkout with manual photo and passport review.',
+        'Apply for adults, children, and infants in one shared checkout with automatic $10–$30/pax group discounts.',
       icon: UserGroupIcon,
       badge: 'Families',
       highlight: false,

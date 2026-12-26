@@ -1,12 +1,12 @@
 ---
-title: 'How Long Does a Vietnam eVisa Take? Business Days & Holidays'
+title: 'Vietnam eVisa Processing Time (2026): 3–5 Days & 1-Day Rush'
 slug: vietnam-evisa-processing-time-2026
 date: '2026-02-10'
-dateModified: '2026-10-21'
+dateModified: '2026-12-26'
 author: 'Vietnam eVisa Assistance Team'
 image: '/img/blog/photos/vietnam-evisa-processing-time-2026.jpg'
 imageAlt: 'Turtle Tower on Hoan Kiem Lake in Hanoi, Vietnam'
-excerpt: 'How long a Vietnam eVisa takes, how weekends and public holidays such as Tet change the business-day count, what delays applications, and when to choose Urgent (3 days) or Super Urgent (1 day) handling.'
+excerpt: 'How long does a Vietnam eVisa take in 2026? Standard processing takes 3–5 business days (excluding weekends & Tet). Compare 3-day & 1-day rush options.'
 tags: ['visa', 'processing']
 section: 'Visa Guides'
 faq:

@@ -1,12 +1,12 @@
 ---
-title: 'Vietnam eVisa for Children & Families (2026): Group Filing Guide'
+title: 'Vietnam eVisa for Kids & Families (2026): Separate or Group?'
 slug: vietnam-evisa-for-minors-families-2026
 date: '2026-03-07'
-dateModified: '2026-10-22'
+dateModified: '2026-12-26'
 author: 'Vietnam eVisa Assistance Team'
 image: '/img/blog/photos/vietnam-evisa-approved-entry-ports-2026.jpg'
 imageAlt: 'Families with children waiting at a Vietnam international airport boarding gate'
-excerpt: 'Complete 2026 guide to Vietnam eVisas for children, infants, and family groups—separate passport rules, group filing for up to 30 travelers, photos, fees, guardianship documents, immigration tips, and common family mistakes.'
+excerpt: 'Yes — every child with their own passport needs a Vietnam eVisa in 2026. Check under-14 rules, group filing (up to 30), photo rules & fees.'
 tags: ['visa', 'family', '2026']
 section: 'Visa Guides'
 faq:

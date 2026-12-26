@@ -1,9 +1,9 @@
 ---
-title: Applied for Vietnam eVisa Twice? Duplicate Application Fix Guide
-description: Paid for two Vietnam eVisa applications by mistake? Duplicate filings cause delays, rejections, and fraud flags—here is how to resolve conflicting records before you fly.
+title: 'Applied for Vietnam eVisa Twice (2026)? Fix Duplicate Filings'
+description: 'Submitted two Vietnam eVisa applications or recreated a profile? See if duplicates cause rejection, how immigration handles them & what to do.'
 slug: duplicate-evisa-application
 date: 2026-06-23
-updated: 2026-06-23
+updated: 2026-12-26
 index: true
 priority: 0.9
 howToTotalTime: PT4H

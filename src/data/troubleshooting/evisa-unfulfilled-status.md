@@ -1,9 +1,9 @@
 ---
-title: Vietnam eVisa Shows "Unfulfilled"? What It Means and How to Fix It
-description: Portal status stuck on Unfulfilled? Usually payment or a missing step—not a rejection. Fix payment, complete uploads, or contact support before you duplicate your application.
+title: 'Vietnam eVisa Shows "Unfulfilled" (2026)? Meaning & Fast Fix'
+description: 'Vietnam eVisa status stuck on "Unfulfilled"? Usually an unpaid fee or missing upload—not a rejection. Fix it safely without paying twice.'
 slug: evisa-unfulfilled-status
 date: 2026-06-23
-updated: 2026-06-23
+updated: 2026-12-26
 index: true
 priority: 0.95
 howToTotalTime: PT2H

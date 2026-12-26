@@ -41,6 +41,6 @@ export default function robots(): MetadataRoute.Robots {
         disallow: standardDisallow,
       },
     ],
-    sitemap: `${getPublicSiteUrl()}/sitemap.xml`,
+    sitemap: [`${getPublicSiteUrl()}/sitemap.xml`, `${getPublicSiteUrl()}/sitemap-bing.xml`],
   };
 }

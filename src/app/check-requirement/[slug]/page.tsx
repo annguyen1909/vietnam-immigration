@@ -100,16 +100,71 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   const citizen = countryData.demonym ? countryData.demonym : `${countryData.displayName} citizens`;
   const country = countryData.displayName;
-  const audience = countryData.demonym ? `${countryData.demonym} travelers` : `${country} citizens`;
+  const isVisaExempt = VIETNAM_VISA_EXEMPT_SLUGS.has(slug);
 
-  let pageTitle = `Vietnam visa for ${citizen} | eVisa Requirements & Application`;
-  if (slug === 'india') {
-    pageTitle = 'Vietnam e-Visa for Indian Citizens 2026 - Requirements & Fees';
-  } else if (slug === 'united-states') {
-    pageTitle = 'Vietnam e-Visa for US Citizens 2026 - Requirements & Application';
-  }
+  const customCountryMeta: Record<string, { title: string; description: string }> = {
+    india: {
+      title: 'Vietnam eVisa for Indians (2026): Apply Online, Rules & Fees',
+      description:
+        'Yes — Indian citizens need a Vietnam eVisa in 2026 (90-day single $25 / multiple $50 gov fee). Check documents, 3–5 day processing & apply online.',
+    },
+    'united-states': {
+      title: 'Vietnam eVisa for US Citizens (2026): 90-Day Rules & Fees',
+      description:
+        'Yes — US citizens need a Vietnam eVisa in 2026 (90-day single $25 / multiple $50 gov fee). Check passport rules, entry ports & fast online filing.',
+    },
+    'united-kingdom': {
+      title: 'Vietnam Visa for UK Citizens (2026): 45-Day Free vs 90-Day eVisa',
+      description:
+        'No visa needed for UK citizens up to 45 days in 2026 — staying 46–90 days or multiple entry? Apply for a 90-day Vietnam eVisa online in minutes.',
+    },
+    australia: {
+      title: 'Vietnam eVisa for Australians (2026): 90-Day Rules & Fees',
+      description:
+        'Yes — Australian citizens need a Vietnam eVisa in 2026 (90-day single $25 / multiple $50 gov fee). Check documents, family rules & apply online.',
+    },
+    canada: {
+      title: 'Vietnam eVisa for Canadians (2026): 90-Day Rules & Fees',
+      description:
+        'Yes — Canadian citizens need a Vietnam eVisa in 2026 (90-day single $25 / multiple $50 gov fee). Check documents, processing time & apply online.',
+    },
+  };
 
-  const pageDescription = `Check Vietnam eVisa requirements for ${audience}: eligibility, documents, fees, processing time, and online application steps for 2026.`;
+  const titleCandidates = isVisaExempt
+    ? [
+        `Vietnam Visa for ${citizen} (2026): Exemption vs 90-Day eVisa`,
+        `Vietnam Visa for ${country} (2026): Exemption vs 90-Day eVisa`,
+        `Vietnam Visa for ${country} (2026): Rules & 90-Day eVisa`,
+        `Vietnam Visa for ${country} (2026)`,
+      ]
+    : [
+        `Vietnam eVisa for ${citizen} (2026): Rules, Fees & Apply`,
+        `Vietnam eVisa for ${citizen} (2026): Rules & Fees`,
+        `Vietnam eVisa for ${country} (2026): Rules & Fees`,
+        `Vietnam eVisa for ${country} (2026)`,
+      ];
+
+  const descCandidates = isVisaExempt
+    ? [
+        `No visa needed for short visa-free stays for ${citizen} in 2026 — staying up to 90 days or multiple entry? Check Vietnam eVisa rules & apply online.`,
+        `No visa needed for short visa-free stays for ${country} travelers in 2026 — staying up to 90 days or multiple entry? Apply for a Vietnam eVisa online.`,
+        `Short visa-free entry applies for ${country} passports in 2026 — staying up to 90 days or multiple entry? Apply for a Vietnam eVisa online.`,
+      ]
+    : [
+        `Yes — ${citizen} need a Vietnam eVisa in 2026 (up to 90 days, $25/$50 gov fee). Check passport rules, documents, processing time & apply online.`,
+        `Yes — ${country} travelers need a Vietnam eVisa in 2026 (up to 90 days, $25/$50 gov fee). Check documents, processing time & apply online.`,
+        `Yes — ${country} travelers need a Vietnam eVisa in 2026 (90-day single or multiple entry). Check documents, fees & apply online.`,
+      ];
+
+  const pageTitle =
+    customCountryMeta[slug]?.title ||
+    titleCandidates.find((t) => t.length <= 68) ||
+    titleCandidates[titleCandidates.length - 1].slice(0, 68);
+
+  const pageDescription =
+    customCountryMeta[slug]?.description ||
+    descCandidates.find((d) => d.length <= 154) ||
+    descCandidates[descCandidates.length - 1].slice(0, 154);
 
   return buildPageMetadata({
     title: pageTitle,

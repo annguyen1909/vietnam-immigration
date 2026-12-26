@@ -36,6 +36,21 @@ export const DEFAULT_RELATED_RESOURCES: RelatedResourceLink[] = [
     description: 'Documents, photo rules, eligibility, and entry ports.',
   },
   {
+    href: '/troubleshooting/vietnam-evisa-family-group-application',
+    title: 'Family & Group eVisa (Kids & Up to 30)',
+    description: 'Separate child passport rules, multi-city itineraries & group discounts.',
+  },
+  {
+    href: '/troubleshooting/passport-photo-upload-error',
+    title: 'Passport & Photo Upload Fix (2026)',
+    description: 'Unlock Passport Type OCR errors, fix rejected scans & white-background rules.',
+  },
+  {
+    href: '/blog/vietnam-evisa-multiple-entry-guide-2026',
+    title: '90-Day Multiple Entry eVisa ($50)',
+    description: 'Validity rules, re-entry border checks & side trips from Vietnam.',
+  },
+  {
     href: '/check-requirement',
     title: 'Requirements by Country',
     description: 'Check eVisa eligibility and documents for your nationality.',

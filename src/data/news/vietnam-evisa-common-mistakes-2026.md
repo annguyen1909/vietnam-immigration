@@ -1,12 +1,12 @@
 ---
-title: '10 Vietnam eVisa Mistakes to Avoid in 2026 (And How to Fix Them Before You Fly)'
+title: '10 Vietnam eVisa Mistakes (2026): Avoid Rejections & Delays'
 slug: vietnam-evisa-common-mistakes-2026
 date: '2026-02-16'
-dateModified: '2026-06-15'
+dateModified: '2026-12-26'
 author: 'Vietnam eVisa Assistance Team'
 image: '/img/blog/photos/vietnam-evisa-common-mistakes-2026.jpg'
 imageAlt: 'The dragon-shaped head of the Dragon Bridge in Da Nang, Vietnam'
-excerpt: 'Avoid the 10 most common Vietnam eVisa mistakes in 2026—passport typos, wrong entry port, bad photos, single-entry misuse, and late applications—that cause rejections or airport entry problems.'
+excerpt: 'Avoid the 10 Vietnam eVisa mistakes that block boarding in 2026: passport OCR errors, middle-name typos, wrong entry port, bad photos & late filing.'
 tags: ['visa', 'requirements']
 section: 'Visa Guides'
 faq:

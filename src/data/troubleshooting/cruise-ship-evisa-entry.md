@@ -1,9 +1,9 @@
 ---
-title: 'Vietnam eVisa for Cruise Passengers: Seaports, Shore Leave & Group Filing'
-description: 'Do cruise passengers need a Vietnam eVisa? Official Vietnam cruise seaports (Ha Long/Hon Gai, Chan May/Hue, Da Nang/Tien Sa, Nha Trang, Phu My/Vung Tau, Phu Quoc), multiple-entry rules, fees ($25/$50 + $69.99), and group filing up to 15.'
+title: 'Vietnam eVisa for Cruise Passengers (2026): Seaports & Rules'
+description: 'Yes — cruise passengers need a Vietnam eVisa for Ha Long, Da Nang, Nha Trang, Phu My & Phu Quoc. Check multiple-entry rules & group filing up to 30.'
 slug: cruise-ship-evisa-entry
 date: 2026-06-23
-updated: 2026-10-22
+updated: 2026-12-26
 index: true
 priority: 0.9
 howToTotalTime: PT4H

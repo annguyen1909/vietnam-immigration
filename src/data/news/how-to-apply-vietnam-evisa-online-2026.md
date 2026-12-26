@@ -1,12 +1,12 @@
 ---
-title: 'How to Apply for Vietnam eVisa Online 2026: Complete Step-by-Step Guide'
+title: 'How to Apply for Vietnam eVisa Online (2026): Step-by-Step'
 slug: how-to-apply-vietnam-evisa-online-2026
 date: '2026-02-05'
-dateModified: '2026-06-18'
+dateModified: '2026-12-26'
 author: 'Vietnam eVisa Assistance Team'
 image: '/img/blog/photos/how-to-apply-vietnam-evisa-online-2026.jpg'
 imageAlt: 'Traveler completing Vietnam eVisa online application on laptop with passport and documents nearby'
-excerpt: 'Complete 2026 guide to apply for Vietnam eVisa online—eligibility, documents, each form step, fees, processing time, entry ports, common mistakes, and what to do after approval.'
+excerpt: 'Apply for a Vietnam eVisa online in 2026 (90-day single or multiple entry). Check step-by-step form rules, $25/$50 fees, photos & fast review.'
 tags: ['visa', 'application', '2026']
 section: 'Visa Guides'
 faq:

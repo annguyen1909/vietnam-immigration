@@ -1,12 +1,12 @@
 ---
-title: 'Vietnam eVisa Entry Ports 2026: Airports, Land Borders & Seaports'
+title: 'Vietnam eVisa Entry Ports (2026): SGN, HAN, DAD & Port Codes'
 slug: vietnam-evisa-approved-entry-ports-2026
 date: '2026-02-12'
-dateModified: '2026-10-21'
+dateModified: '2026-12-26'
 author: 'Vietnam eVisa Assistance Team'
 image: '/img/blog/photos/vietnam-evisa-approved-entry-ports-2026.jpg'
 imageAlt: 'Travelers with luggage at a Vietnam international airport immigration hall'
-excerpt: 'Which airports, land borders, and seaports accept Vietnam eVisa holders in 2026—how entry ports are assigned, major hub codes (SGN, HAN, DAD, PQC, CXR), land crossing rules, cruise entry, and what happens when your port does not match your ticket.'
+excerpt: 'Check all 2026 Vietnam eVisa airports (SGN, HAN, DAD, PQC), land borders, cruise seaports, valid port codes & how to avoid wrong-port entry blocks.'
 tags: ['visa', 'entry', '2026']
 section: 'Visa Guides'
 faq:

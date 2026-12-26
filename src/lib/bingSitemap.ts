@@ -13,7 +13,7 @@ export interface BingSitemapEntry {
 }
 
 const STABLE_CONTENT_DATE = new Date('2026-06-01T00:00:00Z');
-const RELEASE_UPDATED_DATE = new Date('2026-12-21T00:00:00Z');
+const RELEASE_UPDATED_DATE = new Date('2026-12-26T00:00:00Z');
 
 function clampLastModified(raw: unknown): Date | undefined {
   if (!raw) return undefined;
@@ -66,42 +66,42 @@ export function getBingSitemapEntries(): BingSitemapEntry[] {
   const baseUrl = getPublicSiteUrl();
 
   const staticPages: BingSitemapEntry[] = [
-    { url: baseUrl, lastModified: STABLE_CONTENT_DATE, changeFrequency: 'daily', priority: 1.0 },
+    { url: baseUrl, lastModified: RELEASE_UPDATED_DATE, changeFrequency: 'daily', priority: 1.0 },
     {
       url: `${baseUrl}/apply`,
-      lastModified: STABLE_CONTENT_DATE,
+      lastModified: RELEASE_UPDATED_DATE,
       changeFrequency: 'weekly',
       priority: 0.9,
     },
     {
       url: `${baseUrl}/fees`,
-      lastModified: STABLE_CONTENT_DATE,
+      lastModified: RELEASE_UPDATED_DATE,
       changeFrequency: 'monthly',
-      priority: 0.8,
+      priority: 0.85,
     },
     {
       url: `${baseUrl}/faq`,
-      lastModified: STABLE_CONTENT_DATE,
+      lastModified: RELEASE_UPDATED_DATE,
       changeFrequency: 'weekly',
       priority: 0.8,
     },
     {
       url: `${baseUrl}/blog`,
-      lastModified: STABLE_CONTENT_DATE,
-      changeFrequency: 'weekly',
-      priority: 0.7,
-    },
-    {
-      url: `${baseUrl}/check-requirement`,
-      lastModified: STABLE_CONTENT_DATE,
+      lastModified: RELEASE_UPDATED_DATE,
       changeFrequency: 'weekly',
       priority: 0.8,
     },
     {
-      url: `${baseUrl}/troubleshooting`,
-      lastModified: STABLE_CONTENT_DATE,
+      url: `${baseUrl}/check-requirement`,
+      lastModified: RELEASE_UPDATED_DATE,
       changeFrequency: 'weekly',
       priority: 0.85,
+    },
+    {
+      url: `${baseUrl}/troubleshooting`,
+      lastModified: RELEASE_UPDATED_DATE,
+      changeFrequency: 'weekly',
+      priority: 0.9,
     },
     {
       url: `${baseUrl}/processing`,

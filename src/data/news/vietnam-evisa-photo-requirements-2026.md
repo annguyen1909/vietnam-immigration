@@ -1,12 +1,12 @@
 ---
-title: 'Vietnam eVisa Photo Requirements 2026 & Rejection Fixes'
+title: 'Vietnam eVisa Photo & Passport Scan Rules (2026): Fix Rejects'
 slug: vietnam-evisa-photo-requirements-2026
 date: '2026-02-08'
-dateModified: '2026-10-21'
+dateModified: '2026-12-26'
 author: 'Vietnam eVisa Assistance Team'
 image: '/img/blog/photos/vietnam-evisa-photo-requirements-2026.jpg'
 imageAlt: 'Accepted and rejected Vietnam eVisa passport photo examples with compliance notes'
-excerpt: 'Vietnam eVisa photo and passport-scan rules—size, background, glasses, kids—plus how to fix a rejected upload and whether to resubmit or reapply.'
+excerpt: 'Vietnam eVisa rejecting your photo or passport scan in 2026? Check exact 4x6 cm rules, kids photo tips, why scans fail & how to pass first try.'
 tags: ['visa', 'requirements']
 section: 'Visa Guides'
 faq:
