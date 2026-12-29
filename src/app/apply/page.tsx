@@ -12,8 +12,13 @@ import Step4Documents from './components/Step4Documents';
 import ApplicationProgress from './components/ApplicationProgress';
 import LivePriceBox from './components/LivePriceBox';
 import { VisaType, ApplicationData, Passenger } from '@/types/index';
-import { matchVisaTypeFromQuery } from '@/lib/vietnamVisa';
+import {
+  getDefaultVietnamVisaType,
+  matchVietnamVisaTypeFromQuery,
+  resolveNationalityPrefill,
+} from '@/lib/applyQuery';
 import { parseUrgencyFromQuery } from '@/lib/urgency';
+import { trackConversionEvent, trackPaymentCompletedOnce } from '@/lib/conversionTracking';
 import SupportBox from './components/SupportBox';
 import CancelledApplicationView from './components/CancelledApplicationView';
 import ProcessingView from './components/ProcessingView';
@@ -80,6 +85,9 @@ export default function ApplyPage() {
   const [clientSecret, setClientSecret] = useState('');
   const [isCheckingPaymentStatus, setIsCheckingPaymentStatus] = useState(false);
   const [isLoadingApplication, setIsLoadingApplication] = useState(false);
+  const [prefilledNationalityCode, setPrefilledNationalityCode] = useState<string>('');
+  const hasTrackedFormViewRef = useRef(false);
+  const hasTrackedStep3Ref = useRef(false);
   // Once the user advances to documents (Step 4), never pull them back to
   // Step 3. A ref guards async pollers whose closures capture stale state.
   const hasContinuedToDocumentsRef = useRef(false);
@@ -171,6 +179,32 @@ export default function ApplyPage() {
   }, []);
 
   useEffect(() => {
+    if (hasTrackedFormViewRef.current) return;
+    hasTrackedFormViewRef.current = true;
+    trackConversionEvent('apply_form_viewed', { step: 1 });
+  }, []);
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const params = new URLSearchParams(window.location.search);
+    if (params.has('applicationId')) return;
+
+    const resolvedNationality = resolveNationalityPrefill(params.get('nationality'));
+    if (resolvedNationality) {
+      setPrefilledNationalityCode(resolvedNationality.code);
+      if (resolvedNationality.areaCodeValue) {
+        setApplicationData((prev) => ({
+          ...prev,
+          areaCode:
+            prev.areaCode === '+1-United States' && !prev.phoneNumber
+              ? resolvedNationality.areaCodeValue!
+              : prev.areaCode,
+        }));
+      }
+    }
+  }, []);
+
+  useEffect(() => {
     if (visaTypes.length > 0 && !applicationData.visaTypeId) {
       let typeParam = '';
       let passengersParam = '';
@@ -181,11 +215,12 @@ export default function ApplyPage() {
         passengersParam = params.get('passengers') || '';
         urgencyParam = params.get('urgency') || '';
       }
-      if (typeParam) {
-        const match = matchVisaTypeFromQuery(visaTypes, typeParam);
-        if (match) {
-          setApplicationData((prev) => ({ ...prev, visaTypeId: match.id }));
-        }
+      const matchedVisa = typeParam
+        ? matchVietnamVisaTypeFromQuery(visaTypes, typeParam)
+        : undefined;
+      const resolvedVisa = matchedVisa || getDefaultVietnamVisaType(visaTypes);
+      if (resolvedVisa) {
+        setApplicationData((prev) => ({ ...prev, visaTypeId: resolvedVisa.id }));
       }
       if (passengersParam) {
         const num = parseInt(passengersParam, 10);
@@ -409,6 +444,13 @@ export default function ApplyPage() {
         localStorage.removeItem('billingDetails');
 
         handlePaymentSuccess(billingDetails, appId);
+        trackPaymentCompletedOnce({
+          applicationId: appId,
+          isFreshPaymentTransition: true,
+          passengerCount: applicationData.passengerCount,
+          orderTotal: applicationData.total,
+          urgency: applicationData.urgency,
+        });
 
         // Don't immediately update local state - let the webhook process the payment first
         // The webhook will update the database, and we'll fetch the updated status
@@ -535,7 +577,14 @@ export default function ApplyPage() {
         applicationId: result.applicationId,
         accountId: result.accountId,
         status: result.status,
+        total: typeof result.total === 'number' ? result.total : applicationData.total,
         passengerIds: result.passengerIds,
+      });
+
+      trackConversionEvent('apply_step1_completed', {
+        passenger_count: completeData.passengerCount || 1,
+        visa_type: completeData.visaTypeId,
+        ...(completeData.urgency ? { urgency: completeData.urgency } : {}),
       });
 
       try {
@@ -582,6 +631,10 @@ export default function ApplyPage() {
         status: 'Waiting for Payment',
       });
 
+      trackConversionEvent('apply_step2_completed', {
+        passenger_count: passengersData.passengers.length || applicationData.passengerCount || 1,
+      });
+
       setCurrentStep(3);
     } catch (err) {
       setError(err instanceof Error ? err.message : 'An unknown error occurred');
@@ -598,6 +651,29 @@ export default function ApplyPage() {
 
     setCurrentStep(4);
   };
+
+  useEffect(() => {
+    if (
+      currentStep === 3 &&
+      !isPaymentSuccess &&
+      applicationData.applicationId &&
+      !hasTrackedStep3Ref.current
+    ) {
+      hasTrackedStep3Ref.current = true;
+      trackConversionEvent('apply_step3_viewed', {
+        passenger_count: applicationData.passengerCount || 1,
+        ...(typeof applicationData.total === 'number'
+          ? { order_total: applicationData.total }
+          : {}),
+      });
+    }
+  }, [
+    currentStep,
+    isPaymentSuccess,
+    applicationData.applicationId,
+    applicationData.passengerCount,
+    applicationData.total,
+  ]);
 
   const selectedVisa = visaTypes.find((v) => v.id === applicationData.visaTypeId) || null;
 
@@ -618,6 +694,7 @@ export default function ApplyPage() {
           <Step2Passengers
             data={applicationData}
             visaType={selectedVisa}
+            defaultNationalityCode={prefilledNationalityCode}
             onSubmit={handleStep2Submit}
             isLoading={isLoading}
             onBack={() => setCurrentStep(1)}
@@ -655,6 +732,7 @@ export default function ApplyPage() {
                 paymentStatus={applicationData.paymentStatus}
                 applicationStatus={applicationData.status}
                 applicationData={applicationData}
+                selectedVisa={selectedVisa}
                 onEditStep1={() => {
                   setClientSecret('');
                   setCurrentStep(1);

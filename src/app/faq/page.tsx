@@ -12,6 +12,7 @@ import FAQSchema from '@/components/seo/FAQSchema';
 import { buildPageMetadata } from '@/lib/seo';
 import BreadcrumbSchema from '@/components/seo/BreadcrumbSchema';
 import EssentialEvisaResources from '@/components/ui/EssentialEvisaResources';
+import MobileStickyApplyBar from '@/components/ui/MobileStickyApplyBar';
 import { isIndexableFaqSlug } from '@/data/indexableFaqSlugs';
 
 interface FAQ {
@@ -75,7 +76,7 @@ export default function FAQPage() {
           { name: 'Frequently Asked Questions (FAQ)', href: '/faq' },
         ]}
       />
-      <main className="relative min-h-screen w-full bg-white text-gray-900">
+      <main className="relative min-h-screen w-full bg-white pb-20 text-gray-900 lg:pb-0">
         {/* Official Header Banner */}
         <div className="brand-banner">
           <div className="max-w-7xl mx-auto px-4 flex items-center justify-center gap-3">
@@ -199,6 +200,11 @@ export default function FAQPage() {
         </section>
 
         <div className="relative w-full px-4 pb-10"></div>
+        <MobileStickyApplyBar
+          href="/apply?type=tourist-single"
+          label="Apply Now →"
+          sublabel="90-Day Vietnam eVisa · $25/$50 Gov Fee"
+        />
         <SiteFooter />
       </main>
     </>

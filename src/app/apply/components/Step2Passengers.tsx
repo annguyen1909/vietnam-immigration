@@ -7,6 +7,7 @@ import { countries } from '@/data/countries';
 interface Step2PassengersProps {
   data: ApplicationData;
   visaType: VisaType | null;
+  defaultNationalityCode?: string;
   onSubmit: (data: { passengers: Passenger[] }) => void;
   isLoading: boolean;
   onBack: () => void;
@@ -39,27 +40,44 @@ const isUnder50 = (dateOfBirth: string): boolean => {
   return age !== null && age < 50;
 };
 
-const initializePassengers = (count: number, passengerIds?: string[]): Passenger[] => {
-  return Array.from({ length: count }, (_, index) => ({
-    id: passengerIds?.[index] || '',
-    fullName: '',
-    nationality: '',
-    passportNumber: '',
-    dateOfBirth: '',
-    gender: '',
-  }));
+const initializePassengers = (
+  count: number,
+  passengerIds?: string[],
+  existing?: Passenger[],
+  primaryName?: string,
+  primaryNationality?: string
+): Passenger[] => {
+  return Array.from({ length: count }, (_, index) => {
+    const prev = existing?.[index];
+    return {
+      id: passengerIds?.[index] || prev?.id || '',
+      fullName: prev?.fullName || (index === 0 ? primaryName || '' : ''),
+      nationality: prev?.nationality || (index === 0 ? primaryNationality || '' : ''),
+      passportNumber: prev?.passportNumber || '',
+      dateOfBirth: prev?.dateOfBirth || '',
+      gender: prev?.gender || '',
+      ...(prev?.addOns ? { addOns: prev.addOns } : {}),
+    };
+  });
 };
 
 export default function Step2Passengers({
   data,
   visaType,
+  defaultNationalityCode,
   onSubmit,
   isLoading,
   onBack,
   onPassengersChange,
 }: Step2PassengersProps) {
   const [passengers, setPassengers] = useState(() =>
-    initializePassengers(data.passengerCount, data.passengerIds)
+    initializePassengers(
+      data.passengerCount,
+      data.passengerIds,
+      data.passengers,
+      data.fullName,
+      defaultNationalityCode
+    )
   );
   const [errors, setErrors] = useState<Record<string, string>[]>(() =>
     Array.from({ length: data.passengerCount }, () => ({}))
@@ -296,9 +314,11 @@ export default function Step2Passengers({
                 <input
                   type="text"
                   id={`fullName-${index}`}
+                  name={`passenger-fullName-${index}`}
+                  autoComplete={index === 0 ? 'name' : 'off'}
                   value={passenger.fullName}
                   onChange={(e) => handleChange(index, 'fullName', e.target.value)}
-                  className={`w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-brand-primary text-gray-900 ${errors[index]?.fullName ? 'border-red-500' : 'border-gray-300'}`}
+                  className={`w-full min-h-[48px] text-base px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-brand-primary text-gray-900 ${errors[index]?.fullName ? 'border-red-500' : 'border-gray-300'}`}
                 />
                 {errors[index]?.fullName && (
                   <p className="text-sm text-red-600 mt-1">{errors[index].fullName}</p>
@@ -330,9 +350,10 @@ export default function Step2Passengers({
                 </div>
                 <select
                   id={`nationality-${index}`}
+                  name={`passenger-nationality-${index}`}
                   value={passenger.nationality}
                   onChange={(e) => handleChange(index, 'nationality', e.target.value)}
-                  className={`w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-brand-primary text-gray-900 ${errors[index]?.nationality ? 'border-red-500' : 'border-gray-300'}`}
+                  className={`w-full min-h-[48px] text-base px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-brand-primary text-gray-900 ${errors[index]?.nationality ? 'border-red-500' : 'border-gray-300'}`}
                 >
                   <option value="">Select Nationality</option>
                   {allowedNationalities.map((c) => (

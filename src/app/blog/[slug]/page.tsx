@@ -25,6 +25,7 @@ import BlogApplyCta from '@/components/blog/BlogApplyCta';
 import BlogVisaResources from '@/components/blog/BlogVisaResources';
 import AuthorBio from '@/components/trust/AuthorBio';
 import { EDITORIAL_TEAM_BIO } from '@/components/trust';
+import MobileStickyApplyBar from '@/components/ui/MobileStickyApplyBar';
 
 export async function generateStaticParams() {
   return generateNewsStaticParams();
@@ -145,7 +146,9 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
           { name: postTitle, href: blogPath(slug) },
         ]}
       />
-      <main className={`relative min-h-screen w-full bg-brand-surface text-brand-ink`}>
+      <main
+        className={`relative min-h-screen w-full bg-brand-surface pb-20 text-brand-ink lg:pb-0`}
+      >
         {/* Official Header Banner */}
         <div className="brand-banner">
           <div className="max-w-7xl mx-auto px-4 flex items-center justify-center gap-3">
@@ -412,6 +415,11 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
         </section>
 
         <div className="relative w-full px-4 pb-10"></div>
+        <MobileStickyApplyBar
+          href="/apply?type=tourist-single"
+          label="Apply Now →"
+          sublabel="90-Day Vietnam eVisa · 24/7 Support"
+        />
         <SiteFooter />
       </main>
     </>

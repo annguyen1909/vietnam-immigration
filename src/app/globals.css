@@ -38,6 +38,10 @@
   --text-sm--line-height: 1.375rem;
 }
 
+html {
+  scroll-padding-bottom: calc(4.25rem + env(safe-area-inset-bottom, 0px));
+}
+
 body {
   background: var(--background);
   color: var(--foreground);

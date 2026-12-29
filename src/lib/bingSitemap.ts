@@ -13,7 +13,7 @@ export interface BingSitemapEntry {
 }
 
 const STABLE_CONTENT_DATE = new Date('2026-06-01T00:00:00Z');
-const RELEASE_UPDATED_DATE = new Date('2026-12-26T00:00:00Z');
+const RELEASE_UPDATED_DATE = new Date('2026-12-29T00:00:00Z');
 
 function clampLastModified(raw: unknown): Date | undefined {
   if (!raw) return undefined;

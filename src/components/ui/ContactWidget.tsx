@@ -4,6 +4,7 @@ import { FiMessageCircle, FiX, FiSend, FiPaperclip, FiSettings } from 'react-ico
 import Pusher from 'pusher-js';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
+import { saveCookieChoice } from '@/lib/conversionTracking';
 
 const SITE_ID = 'vietnam-local-site-2';
 
@@ -83,29 +84,21 @@ export default function ContactWidget() {
   }, [pathname]);
 
   const handleCookieAccept = (acceptAll: boolean = false) => {
-    if (acceptAll) {
-      setCookiePreferences({ analytics: true, marketing: true });
-    }
-    localStorage.setItem(
-      'cookieChoice',
-      JSON.stringify({
-        analytics: cookiePreferences.analytics,
-        marketing: cookiePreferences.marketing,
-        timestamp: new Date().toISOString(),
-      })
-    );
+    const nextPrefs = acceptAll
+      ? { analytics: true, marketing: true }
+      : {
+          analytics: cookiePreferences.analytics,
+          marketing: cookiePreferences.marketing,
+        };
+    setCookiePreferences(nextPrefs);
+    saveCookieChoice(nextPrefs);
     setShowCookieBanner(false);
   };
 
   const handleCookieReject = () => {
-    localStorage.setItem(
-      'cookieChoice',
-      JSON.stringify({
-        analytics: false,
-        marketing: false,
-        timestamp: new Date().toISOString(),
-      })
-    );
+    const nextPrefs = { analytics: false, marketing: false };
+    setCookiePreferences(nextPrefs);
+    saveCookieChoice(nextPrefs);
     setShowCookieBanner(false);
   };
 

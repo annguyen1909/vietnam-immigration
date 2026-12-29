@@ -197,8 +197,21 @@ export default function CheckRequirementPage() {
               Select your nationality to view Vietnam eVisa requirements
             </p>
           </div>
-          <div className="bg-white border-4 border-brand-primary rounded-lg p-8 shadow-2xl">
-            <CountryListAll countryList={indexableCountries} />
+          <div className="space-y-8">
+            <div className="bg-white border-4 border-brand-primary rounded-lg p-6 sm:p-8 shadow-xl">
+              <CountryListAll
+                countryList={indexableCountries}
+                heading="Popular Vietnam eVisa Nationalities"
+              />
+            </div>
+
+            <div className="bg-white border-2 border-brand-border rounded-lg p-6 sm:p-8 shadow-md">
+              <CountryListAll
+                countryList={countries}
+                heading={`All ${countries.length} Countries & Territories (A–Z)`}
+                searchable
+              />
+            </div>
           </div>
         </div>
       </section>

@@ -1,5 +1,6 @@
 import { Metadata } from 'next';
 import HomeHero from '@/components/home/HomeHero';
+import HomeQuickEligibilityBar from '@/components/ui/HomeQuickEligibilityBar';
 import HomeHelpStrip from '@/components/home/HomeHelpStrip';
 import HomeOfficialServices from '@/components/home/HomeOfficialServices';
 import HomeServicePackage from '@/components/home/HomeServicePackage';
@@ -20,9 +21,11 @@ import {
 } from '@/lib/seo';
 import {
   getVietnamHomePageDescription,
+  getVietnamVisaOffers,
   VIETNAM_STAY_DAYS,
   VIETNAM_VISA_PRODUCTS,
 } from '@/lib/vietnamPricing';
+import { TRUST_ENTITY } from '@/components/seo/constants';
 import EssentialEvisaResources from '@/components/ui/EssentialEvisaResources';
 
 const siteUrl = getPublicSiteUrl();
@@ -64,6 +67,30 @@ const websiteSchema = {
   publisher: { '@id': `${siteUrl}/#organization` },
 };
 
+const homePricing = getVietnamVisaOffers();
+const serviceSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: 'Vietnam 90-Day eVisa Application Assistance',
+  serviceType: 'Vietnam eVisa preparation, document check, and urgent filing assistance',
+  url: `${siteUrl}/apply`,
+  provider: {
+    '@id': `${siteUrl}/#organization`,
+    '@type': 'Organization',
+    name: TRUST_ENTITY.name,
+    url: siteUrl,
+  },
+  areaServed: 'Worldwide',
+  offers: {
+    '@type': 'AggregateOffer',
+    priceCurrency: homePricing.currency,
+    lowPrice: homePricing.lowPrice,
+    highPrice: homePricing.highPrice,
+    offerCount: homePricing.offers.length,
+    url: `${siteUrl}/apply`,
+  },
+};
+
 export default async function Home() {
   const visaTypes: VietnamVisaTypeView[] = VIETNAM_VISA_PRODUCTS.map((visa) => ({
     id: visa.id,
@@ -85,8 +112,10 @@ export default async function Home() {
   return (
     <>
       <JsonLd data={websiteSchema} />
+      <JsonLd data={serviceSchema} />
       <main className="flex min-h-screen flex-col bg-brand-surface">
         <HomeHero />
+        <HomeQuickEligibilityBar />
         <HomeHelpStrip />
         <div className="max-w-7xl mx-auto px-4 py-8 w-full">
           <EssentialEvisaResources />

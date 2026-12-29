@@ -12,6 +12,7 @@ import {
   getVisaMaxStayDays,
   parseRequiredDocuments,
 } from '@/lib/vietnamVisa';
+import { normalizePhoneNumberDigits } from '@/lib/applyQuery';
 import {
   PROCESSING_OPTION_ORDER,
   FALLBACK_URGENCY_FEE_PER_PAX,
@@ -224,8 +225,10 @@ export default function Step1ContactVisa({
     if (!data.email.trim()) newErrors.email = 'Email is required';
     else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email))
       newErrors.email = 'Please enter a valid email address';
-    if (!data.phoneNumber.trim()) newErrors.phoneNumber = 'Phone number is required';
-    else if (!/^\d{7,15}$/.test(data.phoneNumber.replace(/\s/g, '')))
+    const { code: dialCode } = splitAreaCodeValue(data.areaCode);
+    const normalizedPhone = normalizePhoneNumberDigits(data.phoneNumber, dialCode);
+    if (!normalizedPhone) newErrors.phoneNumber = 'Phone number is required';
+    else if (!/^\d{7,15}$/.test(normalizedPhone))
       newErrors.phoneNumber = 'Please enter a valid phone number (7-15 digits)';
     if (!data.visaTypeId) {
       // urgency block only meaningful with a visa; visa error already set above
@@ -269,7 +272,8 @@ export default function Step1ContactVisa({
       // Parse the unique area code value before submitting
       const { code, country } = splitAreaCodeValue(data.areaCode);
       const formattedAreaCode = country ? `${code} ${country}` : code;
-      const fullPhoneNumber = `${code}${data.phoneNumber}`;
+      const normalizedDigits = normalizePhoneNumberDigits(data.phoneNumber, code);
+      const fullPhoneNumber = `${code}${normalizedDigits}`;
 
       const formattedData = {
         ...data,
@@ -571,16 +575,28 @@ export default function Step1ContactVisa({
             <input
               type="text"
               id="fullName"
+              name="fullName"
+              autoComplete="name"
+              enterKeyHint="next"
               value={data.fullName}
-              onChange={(e) => handleChange('fullName', e.target.value)}
+              onChange={(e) => {
+                handleChange('fullName', e.target.value);
+                if (errors.fullName) setErrors((prev) => ({ ...prev, fullName: '' }));
+              }}
               readOnly={isReadOnly}
+              aria-invalid={Boolean(errors.fullName)}
+              aria-describedby={errors.fullName ? 'fullName-error' : undefined}
               className={`w-full px-3 py-2 min-h-[48px] text-base border rounded-md focus:outline-none focus:ring-2 focus:ring-brand-primary text-gray-900 ${
                 errors.fullName ? 'border-red-300' : 'border-gray-300'
               } ${isReadOnly ? 'bg-gray-100 cursor-not-allowed' : ''}`}
               placeholder="Enter your full name"
               required
             />
-            {errors.fullName && <p className="mt-1 text-sm text-red-600">{errors.fullName}</p>}
+            {errors.fullName && (
+              <p id="fullName-error" className="mt-1 text-sm text-red-600">
+                {errors.fullName}
+              </p>
+            )}
           </div>
 
           {/* Email */}
@@ -591,18 +607,33 @@ export default function Step1ContactVisa({
             <input
               type="email"
               id="email"
+              name="email"
+              autoComplete="email"
+              autoCorrect="off"
+              autoCapitalize="none"
+              spellCheck={false}
+              enterKeyHint="next"
               value={data.email}
-              onChange={(e) => handleChange('email', e.target.value)}
+              onChange={(e) => {
+                handleChange('email', e.target.value);
+                if (errors.email) setErrors((prev) => ({ ...prev, email: '' }));
+              }}
               readOnly={isReadOnly}
+              aria-invalid={Boolean(errors.email)}
+              aria-describedby={errors.email ? 'email-error' : 'email-help'}
               className={`w-full px-3 py-2 min-h-[48px] text-base border rounded-md focus:outline-none focus:ring-2 focus:ring-brand-primary text-gray-900 ${
                 errors.email ? 'border-red-300' : 'border-gray-300'
               } ${isReadOnly ? 'bg-gray-100 cursor-not-allowed' : ''}`}
               placeholder="Enter your email address"
               required
             />
-            {errors.email && <p className="mt-1 text-sm text-red-600">{errors.email}</p>}
+            {errors.email && (
+              <p id="email-error" className="mt-1 text-sm text-red-600">
+                {errors.email}
+              </p>
+            )}
             {!isReadOnly && (
-              <p className="mt-1 text-sm text-gray-500">
+              <p id="email-help" className="mt-1 text-sm text-gray-500">
                 We&apos;ll use this to create your account and send application updates.
               </p>
             )}
@@ -615,10 +646,14 @@ export default function Step1ContactVisa({
             </label>
             <div className="flex flex-col sm:flex-row gap-2">
               <select
+                id="areaCode"
+                name="areaCode"
+                aria-label="Country calling code"
+                autoComplete="tel-country-code"
                 value={toDashAreaCode(data.areaCode)}
                 onChange={(e) => handleChange('areaCode', e.target.value)}
                 disabled={isReadOnly}
-                className={`w-full px-3 py-2 min-h-[48px] text-base border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-brand-primary text-gray-900 ${isReadOnly ? 'bg-gray-100 cursor-not-allowed' : ''}`}
+                className={`w-full sm:w-56 px-3 py-2 min-h-[48px] text-base border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-brand-primary text-gray-900 ${isReadOnly ? 'bg-gray-100 cursor-not-allowed' : ''}`}
               >
                 {areaCodes.map((code) => (
                   <option
@@ -632,9 +667,25 @@ export default function Step1ContactVisa({
               <input
                 type="tel"
                 id="phoneNumber"
+                name="phoneNumber"
+                autoComplete="tel-national"
+                inputMode="tel"
+                enterKeyHint="done"
                 value={data.phoneNumber}
-                onChange={(e) => handleChange('phoneNumber', e.target.value)}
+                onChange={(e) => {
+                  handleChange('phoneNumber', e.target.value);
+                  if (errors.phoneNumber) setErrors((prev) => ({ ...prev, phoneNumber: '' }));
+                }}
+                onBlur={(e) => {
+                  const { code: dialCode } = splitAreaCodeValue(data.areaCode);
+                  const cleaned = normalizePhoneNumberDigits(e.target.value, dialCode);
+                  if (cleaned && cleaned !== e.target.value) {
+                    handleChange('phoneNumber', cleaned);
+                  }
+                }}
                 readOnly={isReadOnly}
+                aria-invalid={Boolean(errors.phoneNumber)}
+                aria-describedby={errors.phoneNumber ? 'phoneNumber-error' : undefined}
                 className={`flex-1 px-3 py-2 min-h-[48px] text-base border rounded-md focus:outline-none focus:ring-2 focus:ring-brand-primary text-gray-900 ${
                   errors.phoneNumber ? 'border-red-300' : 'border-gray-300'
                 } ${isReadOnly ? 'bg-gray-100 cursor-not-allowed' : ''}`}
@@ -643,7 +694,9 @@ export default function Step1ContactVisa({
               />
             </div>
             {errors.phoneNumber && (
-              <p className="mt-1 text-sm text-red-600">{errors.phoneNumber}</p>
+              <p id="phoneNumber-error" className="mt-1 text-sm text-red-600">
+                {errors.phoneNumber}
+              </p>
             )}
           </div>
         </div>

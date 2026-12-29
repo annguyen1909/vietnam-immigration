@@ -21,6 +21,7 @@ import AuthorBio from '@/components/trust/AuthorBio';
 import EmergencyCTA from '@/components/trust/EmergencyCTA';
 import { EDITORIAL_TEAM_BIO } from '@/components/trust';
 import RelatedResources from '@/components/ui/RelatedResources';
+import MobileStickyApplyBar from '@/components/ui/MobileStickyApplyBar';
 
 export async function generateStaticParams() {
   return getTroubleshootingSlugs().map((slug) => ({ slug }));
@@ -84,7 +85,7 @@ export default async function TroubleshootingGuidePage({
         url={troubleshootingPath(guide.slug)}
       />
 
-      <main className="relative min-h-screen w-full bg-brand-surface text-brand-ink">
+      <main className="relative min-h-screen w-full bg-brand-surface pb-20 text-brand-ink lg:pb-0">
         <div className="brand-banner">
           <div className="mx-auto flex max-w-7xl items-center justify-center gap-3 px-4">
             <div className="flex items-center gap-2">
@@ -194,6 +195,11 @@ export default async function TroubleshootingGuidePage({
           </div>
         </section>
 
+        <MobileStickyApplyBar
+          href="/apply?urgency=super_urgent_24h"
+          label="Fix & Apply →"
+          sublabel="Urgent 1-Day & 3-Day Vietnam eVisa Help"
+        />
         <HelpFloatingBox />
         <SiteFooter />
       </main>

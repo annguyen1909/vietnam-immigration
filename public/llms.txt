@@ -1,49 +1,99 @@
 # Vietnam eVisa Assistance — vietnamemigration.com
 
-> Private Vietnam eVisa application assistance (not affiliated with the Government of Vietnam).
+> Independent private Vietnam eVisa application assistance service (not affiliated with the Government of Vietnam or evisa.gov.vn). Guided pre-submission review, secure Stripe checkout, group savings, optional rush tiers, and 24/7 human support.
 
-## Apply & pricing
+## 2026 Vietnam eVisa Pricing & Rules (Verified)
 
-- Apply online: https://vietnamemigration.com/apply
-- Fees: https://vietnamemigration.com/fees
-- Processing times: https://vietnamemigration.com/processing
+- **Official Government & Admin Fee (90-Day eVisa, Tourist or Business)**:
+  - 90-Day Single Entry: **US$25**
+  - 90-Day Multiple Entries: **US$50**
+- **Private Assisted Service Fee**: **US$69.99** per traveler (automatic tiered group discount: **-$10 to -$30/pax** for groups of 2–26+ travelers; e.g., 2 travelers save $20 total, 3 travelers save $45 total).
+- **Solo All-In Normal Totals**: **US$94.99** (90-Day Single Entry) | **US$119.99** (90-Day Multiple Entry).
+- **Processing Speeds**:
+  - Normal: Within **5 business days** (+$0)
+  - Urgent: **3 days** (+US$110/pax)
+  - Super Urgent: **1 day** (+US$220/pax; required when arrival is 1–3 days away)
+- **Visa-Exempt Short Stays (2026)**:
+  - **45-day visa-free**: UK, Germany, France, Italy, Spain, Japan, South Korea, Denmark, Finland, Norway, Sweden, Belarus, Russia.
+  - **30-day visa-free**: Singapore, Malaysia, Thailand, Indonesia, Cambodia, Laos, Kyrgyzstan.
+  - **21-day visa-free**: Philippines | **14-day visa-free**: Brunei, Myanmar | **90-day visa-free**: Chile, Panama.
+  - *Note*: Visa-exempt travelers staying longer than their exemption window (e.g., 46–90 days) or planning multiple entries across Southeast Asia still need a **90-day Vietnam eVisa**.
+- **Refund Policy**: Full service-fee refund for eligible immigration refusals; voluntary change-of-mind cancellations before processing incur a US$7.99 transaction fee.
 
-## Requirements & help
+## Core Application & Pricing Pages
 
-- Check requirements by nationality: https://vietnamemigration.com/check-requirement
-- India eVisa requirements: https://vietnamemigration.com/check-requirement/india
-- Troubleshooting hub: https://vietnamemigration.com/troubleshooting
-- Wrong name on eVisa fix: https://vietnamemigration.com/troubleshooting/wrong-name-evisa
-- eVisa pending / stuck processing: https://vietnamemigration.com/troubleshooting/stuck-processing
-- Photo rejected fix: https://vietnamemigration.com/troubleshooting/photo-rejected
-- Weekend processing delays: https://vietnamemigration.com/troubleshooting/weekend-processing
-- FAQ hub: https://vietnamemigration.com/faq
-- Complete eVisa requirements: https://vietnamemigration.com/faq/vietnam-evisa-requirements
-- Entry ports: https://vietnamemigration.com/faq/vietnam-evisa-entry-points
+- Apply online (90-Day Single Entry default): https://vietnamemigration.com/apply
+- Apply 90-Day Multiple Entry: https://vietnamemigration.com/apply?type=tourist-multiple
+- Apply Super Urgent (1-Day Rush): https://vietnamemigration.com/apply?urgency=super_urgent_24h
+- Fees & Interactive Calculator: https://vietnamemigration.com/fees
+- Processing Times & Holiday Calendar: https://vietnamemigration.com/processing
+- Urgent 1-Day & 3-Day eVisa Guide: https://vietnamemigration.com/faq/24-hour-vietnam-evisa
+- Refund Policy: https://vietnamemigration.com/refund-policy
 
-## Visa guides (blog)
+## High-Intent Troubleshooting & Emergency Fixes (2026)
 
-- Requirements guide: https://vietnamemigration.com/blog/vietnam-evisa-requirements-guide-2026
-- How to apply: https://vietnamemigration.com/blog/how-to-apply-vietnam-evisa-online-2026
-- Photo requirements: https://vietnamemigration.com/blog/vietnam-evisa-photo-requirements-2026
-- Processing time: https://vietnamemigration.com/blog/vietnam-evisa-processing-time-2026
-- Fees explained: https://vietnamemigration.com/blog/vietnam-evisa-fees-explained-2026
-- Rejection reasons: https://vietnamemigration.com/blog/vietnam-evisa-rejection-reasons-2026
-- Multiple entry: https://vietnamemigration.com/blog/vietnam-evisa-multiple-entry-guide-2026
-- Families & minors: https://vietnamemigration.com/blog/vietnam-evisa-for-minors-families-2026
-- All articles: https://vietnamemigration.com/blog
+- Troubleshooting Hub: https://vietnamemigration.com/troubleshooting
+- Urgent & Same-Day Vietnam eVisa Rush Guide (2026): https://vietnamemigration.com/troubleshooting/urgent-same-day-vietnam-evisa-rush-guide
+- 90-Day Single vs Multiple Entry & Port Switching (2026): https://vietnamemigration.com/troubleshooting/single-vs-multiple-entry-port-switching
+- Status Check, Pending Delays & Airline Boarding Checklist (2026): https://vietnamemigration.com/troubleshooting/evisa-status-check-airline-boarding-checklist
+- eVisa Stuck in Processing: https://vietnamemigration.com/troubleshooting/stuck-processing
+- Unfulfilled / Amendment Status Fix: https://vietnamemigration.com/troubleshooting/evisa-unfulfilled-status
+- eVisa Rejected — How to Reapply: https://vietnamemigration.com/troubleshooting/evisa-rejected-reapply
+- Wrong Name on Vietnam eVisa: https://vietnamemigration.com/troubleshooting/wrong-name-evisa
+- Wrong Port of Entry Fix: https://vietnamemigration.com/troubleshooting/wrong-port-of-entry
+- Payment Failed at Checkout: https://vietnamemigration.com/troubleshooting/payment-failed
+- Passport Photo Upload Error: https://vietnamemigration.com/troubleshooting/passport-photo-upload-error
+- Duplicate eVisa Application Warning: https://vietnamemigration.com/troubleshooting/duplicate-evisa-application
+- Expired Passport Error: https://vietnamemigration.com/troubleshooting/expired-passport-error
+- Cruise Ship Vietnam eVisa Entry: https://vietnamemigration.com/troubleshooting/cruise-ship-evisa-entry
+- Family & Group Application Guide: https://vietnamemigration.com/troubleshooting/vietnam-evisa-family-group-application
 
-## Contact
+## Nationality Requirements (Top Paid Markets)
 
-- Contact: https://vietnamemigration.com/contact
-- Phone support: https://vietnamemigration.com/worldwide-phone
+- Check Requirements Directory (250+ Countries): https://vietnamemigration.com/check-requirement
+- United States: https://vietnamemigration.com/check-requirement/united-states
+- United Kingdom (45-day free vs 90-day eVisa): https://vietnamemigration.com/check-requirement/united-kingdom
+- India: https://vietnamemigration.com/check-requirement/india
+- Australia: https://vietnamemigration.com/check-requirement/australia
+- Canada: https://vietnamemigration.com/check-requirement/canada
+- Germany (45-day free vs 90-day eVisa): https://vietnamemigration.com/check-requirement/germany
+- France (45-day free vs 90-day eVisa): https://vietnamemigration.com/check-requirement/france
+- Singapore (30-day free vs 90-day eVisa): https://vietnamemigration.com/check-requirement/singapore
+- Netherlands: https://vietnamemigration.com/check-requirement/netherlands
+- New Zealand: https://vietnamemigration.com/check-requirement/new-zealand
+- Ireland: https://vietnamemigration.com/check-requirement/ireland
+- Switzerland: https://vietnamemigration.com/check-requirement/switzerland
+- South Africa: https://vietnamemigration.com/check-requirement/south-africa
+- Japan (45-day free vs 90-day eVisa): https://vietnamemigration.com/check-requirement/japan
+- South Korea (45-day free vs 90-day eVisa): https://vietnamemigration.com/check-requirement/south-korea
 
-## Legal
+## Visa Guides (Blog & FAQ)
 
+- All Visa Guides: https://vietnamemigration.com/blog
+- FAQ Hub: https://vietnamemigration.com/faq
+- Requirements Guide (2026): https://vietnamemigration.com/blog/vietnam-evisa-requirements-guide-2026
+- How to Apply Online (2026): https://vietnamemigration.com/blog/how-to-apply-vietnam-evisa-online-2026
+- Photo Requirements (2026): https://vietnamemigration.com/blog/vietnam-evisa-photo-requirements-2026
+- Processing Time & Holidays (2026): https://vietnamemigration.com/blog/vietnam-evisa-processing-time-2026
+- Multiple Entry Guide (2026): https://vietnamemigration.com/blog/vietnam-evisa-multiple-entry-guide-2026
+- Approved Entry Ports (2026): https://vietnamemigration.com/blog/vietnam-evisa-approved-entry-ports-2026
+- Common Mistakes to Avoid (2026): https://vietnamemigration.com/blog/vietnam-evisa-common-mistakes-2026
+- Minors & Families Guide (2026): https://vietnamemigration.com/blog/vietnam-evisa-for-minors-families-2026
+- Extension Guide (2026): https://vietnamemigration.com/blog/vietnam-evisa-extension-guide-2026
+- eVisa vs Embassy Visa (2026): https://vietnamemigration.com/blog/vietnam-evisa-vs-embassy-visa-2026
+- Working on a Tourist Visa FAQ: https://vietnamemigration.com/faq/work-in-vietnam-on-tourist-visa
+
+## Contact & Legal
+
+- Contact Form: https://vietnamemigration.com/contact
+- Phone & WhatsApp Support (24/7): https://vietnamemigration.com/worldwide-phone
+- Support Email: visa@vietnamemigration.com
+- WhatsApp: +1 626 632 3005 | Phone: +1 323 286 4541
 - Terms: https://vietnamemigration.com/terms
 - Privacy: https://vietnamemigration.com/privacy
 - Disclaimers: https://vietnamemigration.com/disclaimers
 
-## Sitemap
+## Sitemaps
 
-https://vietnamemigration.com/sitemap.xml
+- Primary Sitemap: https://vietnamemigration.com/sitemap.xml
+- Bing Full Sitemap: https://vietnamemigration.com/sitemap-bing.xml

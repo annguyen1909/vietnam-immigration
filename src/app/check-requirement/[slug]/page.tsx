@@ -24,12 +24,14 @@ import {
 } from '@/lib/seo';
 import BreadcrumbSchema from '@/components/seo/BreadcrumbSchema';
 import RelatedResources from '@/components/ui/RelatedResources';
-import EmergencyCTA from '@/components/trust/EmergencyCTA';
 import AuthorBio from '@/components/trust/AuthorBio';
 import { EDITORIAL_TEAM_BIO } from '@/components/trust';
 import CountryEligibilityGate from '@/components/ui/CountryEligibilityGate';
+import CountryQuickEstimator from '@/components/ui/CountryQuickEstimator';
+import MobileStickyApplyBar from '@/components/ui/MobileStickyApplyBar';
 import { countries } from '@/data/countries';
 import { countryNameToSlug, resolveCountrySlug } from '@/lib/countrySlug';
+import { getVietnamEligibilityPolicy, VIETNAM_VISA_EXEMPT_SLUGS } from '@/lib/vietnamEligibility';
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -61,34 +63,6 @@ export async function generateStaticParams() {
     slug,
   }));
 }
-
-const VIETNAM_VISA_EXEMPT_SLUGS = new Set([
-  'belarus',
-  'brunei',
-  'cambodia',
-  'chile',
-  'denmark',
-  'finland',
-  'france',
-  'germany',
-  'indonesia',
-  'italy',
-  'japan',
-  'kyrgyzstan',
-  'laos',
-  'malaysia',
-  'myanmar',
-  'norway',
-  'panama',
-  'philippines',
-  'russia',
-  'singapore',
-  'south-korea',
-  'spain',
-  'sweden',
-  'thailand',
-  'united-kingdom',
-]);
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug: rawSlug } = await params;
@@ -193,6 +167,7 @@ export default async function CountryRequirementPage({ params }: PageProps) {
   const slug = resolveCountrySlug(rawSlug);
   if (!slug || slug === 'default' || !countryVisaContent[slug]) notFound();
   const countryData = getMergedCountryData(slug);
+  const eligibilityPolicy = getVietnamEligibilityPolicy(slug, countryData.displayName);
   const isVisaExempt = VIETNAM_VISA_EXEMPT_SLUGS.has(slug);
   const visaTypes = VIETNAM_VISA_PRODUCTS.map((visa) => ({
     ...visa,
@@ -209,6 +184,9 @@ export default async function CountryRequirementPage({ params }: PageProps) {
   const country = countryData.displayName;
   const countryCode =
     countries.find((candidate) => countryNameToSlug(candidate.name) === slug)?.code ?? null;
+  const applyHref = countryCode
+    ? `/apply?type=tourist-single&nationality=${encodeURIComponent(countryCode)}`
+    : '/apply?type=tourist-single';
 
   let pageHeading = `Vietnam visa for ${citizen}`;
   if (slug === 'india') {
@@ -267,14 +245,14 @@ export default async function CountryRequirementPage({ params }: PageProps) {
               </p>
               <div className="mt-6 flex flex-wrap gap-3">
                 <Link
-                  href="/apply"
-                  className="inline-flex items-center justify-center px-8 py-3.5 bg-brand-primary text-white font-bold rounded-lg hover:bg-brand-primary/90 transition shadow-lg text-base"
+                  href={applyHref}
+                  className="inline-flex min-h-[48px] items-center justify-center px-8 py-3.5 bg-brand-primary text-white font-bold rounded-lg hover:bg-brand-primary-dark transition shadow-lg text-base"
                 >
                   Apply for Vietnam eVisa
                 </Link>
                 <Link
                   href="/fees"
-                  className="inline-flex items-center justify-center px-8 py-3.5 bg-white text-brand-primary font-bold rounded-lg border-2 border-brand-primary hover:bg-brand-primary/5 transition text-base"
+                  className="inline-flex min-h-[48px] items-center justify-center px-8 py-3.5 bg-white text-brand-primary font-bold rounded-lg border-2 border-brand-primary hover:bg-brand-primary/5 transition text-base"
                 >
                   See fees
                 </Link>
@@ -301,6 +279,13 @@ export default async function CountryRequirementPage({ params }: PageProps) {
                 </p>
               </div>
             </div>
+
+            <CountryQuickEstimator
+              countryName={country}
+              countryCode={countryCode}
+              isVisaExempt={isVisaExempt}
+              exemptDays={eligibilityPolicy.exemptDays}
+            />
 
             {/* Table of Contents */}
             <section className="bg-white border-4 border-brand-primary rounded-lg p-6 mb-8 shadow-xl">
@@ -896,8 +881,8 @@ export default async function CountryRequirementPage({ params }: PageProps) {
             {/* Apply Now Button */}
             <div className="w-full flex justify-center mb-10">
               <Link
-                href="/apply"
-                className="px-10 py-4 bg-brand-primary text-white font-bold rounded-lg hover:bg-brand-primary transition-all shadow-lg hover:shadow-xl uppercase tracking-wide text-base border-2 border-brand-primary"
+                href={applyHref}
+                className="px-10 py-4 bg-brand-primary text-white font-bold rounded-lg hover:bg-brand-primary-dark transition-all shadow-lg hover:shadow-xl uppercase tracking-wide text-base border-2 border-brand-primary"
               >
                 APPLY FOR A VISA NOW
               </Link>
@@ -999,14 +984,15 @@ export default async function CountryRequirementPage({ params }: PageProps) {
           </div>
         </section>
 
-        <div className="relative w-full px-4 pb-28"></div>
-        <EmergencyCTA
-          variant="sticky"
-          storageKey={`check-req-sticky-${slug}`}
-          headline={`Ready to apply for your Vietnam eVisa?`}
-          subtext={`For ${citizen}: start online now—fees and processing options shown before you pay.`}
-          buttonLabel="Start application"
-          href="/apply"
+        <div className="relative w-full px-4 pb-20 lg:pb-6"></div>
+        <MobileStickyApplyBar
+          href={applyHref}
+          label="Apply Now →"
+          sublabel={
+            isVisaExempt && eligibilityPolicy.exemptDays > 0
+              ? `${country}: ${eligibilityPolicy.exemptDays}d free · 90d eVisa online`
+              : `${country} Vietnam eVisa · 90-Day Online`
+          }
         />
         <SiteFooter />
       </main>

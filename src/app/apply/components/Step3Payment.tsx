@@ -13,10 +13,16 @@ import { countries } from '@/data/countries';
 import { Stripe, StripeElements } from '@stripe/stripe-js';
 import { FaCcVisa, FaCcMastercard, FaCcAmex, FaCreditCard } from 'react-icons/fa';
 import { SiStripe } from 'react-icons/si';
-import { ApplicationData, Passenger, AddOn } from '@/types/index';
+import { ApplicationData, Passenger, AddOn, VisaType } from '@/types/index';
 import { formatDisplayDate } from '@/lib/date';
 import { DEFAULT_SERVICE_FEE } from '@/lib/serviceFee';
-import { GROUP_DISCOUNT_LABEL, getDiscountedServiceFee } from '@/lib/groupDiscount';
+import {
+  GROUP_DISCOUNT_LABEL,
+  getDiscountedServiceFee,
+  getGroupDiscountTotal,
+} from '@/lib/groupDiscount';
+import { getProcessingOptionTitle, getUrgencyFeePerPaxSync } from '@/lib/urgency';
+import { trackConversionEvent } from '@/lib/conversionTracking';
 
 type Step3PaymentProps = {
   applicationId: string;
@@ -25,6 +31,7 @@ type Step3PaymentProps = {
   paymentStatus?: string;
   applicationStatus?: string;
   applicationData?: ApplicationData;
+  selectedVisa?: VisaType | null;
   onEditStep1?: () => void;
   onEditStep2?: () => void;
 };
@@ -53,6 +60,7 @@ function Step3PaymentContent({
   stripe,
   elements,
   applicationData,
+  selectedVisa,
   onEditStep1,
   onEditStep2,
 }: Omit<Step3PaymentProps, 'onPaymentSuccess' | 'onContinue'> & {
@@ -170,6 +178,11 @@ function Step3PaymentContent({
     // Save billing details to localStorage for later use
     localStorage.setItem('billingDetails', JSON.stringify(billingDetails));
 
+    trackConversionEvent('apply_payment_initiated', {
+      passenger_count: applicationData?.passengerCount || 1,
+      ...(typeof applicationData?.total === 'number' ? { order_total: applicationData.total } : {}),
+    });
+
     try {
       const { error } = await stripe.confirmPayment({
         elements,
@@ -181,10 +194,14 @@ function Step3PaymentContent({
       if (error) {
         console.error('Payment error:', error);
         setMessage(error.message || 'Payment failed');
+        trackConversionEvent('apply_payment_failed', {
+          error_type: error.type || 'payment_error',
+        });
       }
     } catch (err) {
       console.error('Unexpected error during payment:', err);
       setMessage('An unexpected error occurred during payment processing');
+      trackConversionEvent('apply_payment_failed', { error_type: 'unexpected_error' });
     }
 
     setIsProcessing(false);
@@ -194,7 +211,34 @@ function Step3PaymentContent({
     layout: 'tabs',
   };
 
-  const payableAmountInCents = Math.round(Math.max(0, applicationData?.total || 0) * 100);
+  const resolvedVisa = applicationData?.visa || selectedVisa || null;
+  const paxCount = applicationData?.passengerCount || 1;
+  const urgencyValue = applicationData?.urgency || '';
+  const urgencyTierLabel = getProcessingOptionTitle(urgencyValue);
+  const entryTypeLabel = resolvedVisa?.name?.toLowerCase().includes('multiple')
+    ? 'Multiple Entries (90 days)'
+    : 'Single Entry (90 days)';
+  const computedFallbackTotal = (() => {
+    const govPerPax = resolvedVisa?.fees ?? 0;
+    const svcPerPax = getDiscountedServiceFee(
+      applicationData?.baseServiceFee ?? DEFAULT_SERVICE_FEE,
+      paxCount
+    );
+    const urgPerPax = getUrgencyFeePerPaxSync(urgencyValue);
+    const addOnsSum =
+      applicationData?.passengers?.reduce(
+        (sum, p) => sum + (p.addOns?.reduce((s, a) => s + (a.pricePerPax || 0), 0) || 0),
+        0
+      ) || 0;
+    return Math.round(((govPerPax + svcPerPax + urgPerPax) * paxCount + addOnsSum) * 100) / 100;
+  })();
+  const displayTotal =
+    typeof applicationData?.total === 'number' && applicationData.total > 0
+      ? applicationData.total
+      : computedFallbackTotal;
+  const groupSaved = getGroupDiscountTotal(paxCount);
+
+  const payableAmountInCents = Math.round(Math.max(0, displayTotal) * 100);
   const whatsappSupportUrl = `https://wa.me/16266323005?text=${encodeURIComponent(
     `Hi, I have a question about my Vietnam eVisa application #${applicationId} before paying.`
   )}`;
@@ -202,6 +246,50 @@ function Step3PaymentContent({
   return (
     <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6 sm:p-8 md:p-10">
       <h2 className="text-xl font-semibold text-gray-900 mb-4">Step 3: Secure Payment</h2>
+
+      {/* Order Confirmation & Trust Strip */}
+      <div className="mb-5 rounded-xl border-2 border-brand-primary/30 bg-brand-surface-alt/70 p-4">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-brand-border/80 pb-3">
+          <div>
+            <p className="text-xs font-bold uppercase tracking-wider text-brand-primary">
+              Order Confirmation Summary
+            </p>
+            <p className="mt-0.5 text-sm sm:text-base font-bold text-gray-900">
+              {resolvedVisa?.name || 'Vietnam eVisa (90 Days)'}
+            </p>
+          </div>
+          <div className="text-right">
+            <p className="text-xs text-gray-600">Total due now</p>
+            <p className="text-xl font-extrabold text-brand-primary-dark tabular-nums">
+              US${displayTotal.toFixed(2)}
+            </p>
+          </div>
+        </div>
+
+        <dl className="mt-3 grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+          <div>
+            <dt className="text-gray-500">Entry Allowance</dt>
+            <dd className="mt-0.5 font-semibold text-gray-900">{entryTypeLabel}</dd>
+          </div>
+          <div>
+            <dt className="text-gray-500">Travelers</dt>
+            <dd className="mt-0.5 font-semibold text-gray-900">
+              {paxCount} {paxCount === 1 ? 'traveler' : 'travelers'}
+              {groupSaved > 0 && (
+                <span className="ml-1 text-emerald-700">(−${groupSaved.toFixed(0)})</span>
+              )}
+            </dd>
+          </div>
+          <div>
+            <dt className="text-gray-500">Processing Tier</dt>
+            <dd className="mt-0.5 font-semibold text-gray-900">{urgencyTierLabel}</dd>
+          </div>
+          <div>
+            <dt className="text-gray-500">Guarantee</dt>
+            <dd className="mt-0.5 font-semibold text-emerald-700">Refusal Fee Refund</dd>
+          </div>
+        </dl>
+      </div>
 
       {/* Payment Options Banner */}
       <div className="mb-4 rounded-lg border border-blue-200 bg-blue-50/70 px-4 py-2.5 text-xs sm:text-sm text-gray-700">
@@ -314,9 +402,11 @@ function Step3PaymentContent({
                 <input
                   type="text"
                   id="billing-name"
+                  name="billingName"
+                  autoComplete="cc-name"
                   value={billingDetails.name}
                   onChange={(e) => setBillingDetails((prev) => ({ ...prev, name: e.target.value }))}
-                  className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-brand-primary text-gray-900 placeholder-gray-500"
+                  className="w-full min-h-[48px] text-base px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-brand-primary text-gray-900 placeholder-gray-500"
                   placeholder="Name on card"
                   required
                 />
@@ -331,11 +421,13 @@ function Step3PaymentContent({
                 <input
                   type="text"
                   id="billing-address"
+                  name="billingAddress"
+                  autoComplete="street-address"
                   value={billingDetails.address}
                   onChange={(e) =>
                     setBillingDetails((prev) => ({ ...prev, address: e.target.value }))
                   }
-                  className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-brand-primary text-gray-900 placeholder-gray-500"
+                  className="w-full min-h-[48px] text-base px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-brand-primary text-gray-900 placeholder-gray-500"
                   placeholder="Street address, city, state"
                   required
                 />
@@ -350,11 +442,13 @@ function Step3PaymentContent({
                 <input
                   type="text"
                   id="billing-zipcode"
+                  name="billingZipcode"
+                  autoComplete="postal-code"
                   value={billingDetails.zipcode}
                   onChange={(e) =>
                     setBillingDetails((prev) => ({ ...prev, zipcode: e.target.value }))
                   }
-                  className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-brand-primary text-gray-900 placeholder-gray-500"
+                  className="w-full min-h-[48px] text-base px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-brand-primary text-gray-900 placeholder-gray-500"
                   placeholder="ZIP code"
                   required
                 />
@@ -368,11 +462,13 @@ function Step3PaymentContent({
                 </label>
                 <select
                   id="billing-country"
+                  name="billingCountry"
+                  autoComplete="country-name"
                   value={billingDetails.country}
                   onChange={(e) =>
                     setBillingDetails((prev) => ({ ...prev, country: e.target.value }))
                   }
-                  className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-brand-primary text-gray-900"
+                  className="w-full min-h-[48px] text-base px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-brand-primary text-gray-900"
                   required
                 >
                   <option value="">Select a country</option>
@@ -476,10 +572,16 @@ function Step3PaymentContent({
             <button
               disabled={isProcessing || !isStripeAvailable}
               id="submit"
-              className="w-full bg-brand-accent hover:bg-[#ffcb3c] text-brand-ink font-bold py-3 px-6 rounded-xl text-lg shadow transition disabled:opacity-50 disabled:cursor-not-allowed"
+              className="w-full min-h-[52px] bg-brand-accent hover:bg-[#ffcb3c] text-brand-ink font-bold py-3 px-6 rounded-xl text-lg shadow transition disabled:opacity-50 disabled:cursor-not-allowed"
             >
               <span id="button-text">
-                {isProcessing ? <div className="spinner" id="spinner"></div> : 'Pay now'}
+                {isProcessing ? (
+                  <div className="spinner" id="spinner"></div>
+                ) : displayTotal > 0 ? (
+                  `Pay US$${displayTotal.toFixed(2)} Now`
+                ) : (
+                  'Pay now'
+                )}
               </span>
             </button>
             {/* Show any error or success messages */}

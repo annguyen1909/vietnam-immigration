@@ -13,7 +13,7 @@ import { isIndexableFaqSlug } from '@/data/indexableFaqSlugs';
  * erode Google's trust in the signal. Bump this when that content meaningfully
  * changes.
  */
-const STABLE_CONTENT_DATE = new Date('2026-06-01T00:00:00Z');
+const STABLE_CONTENT_DATE = new Date('2026-12-29T00:00:00Z');
 
 function parseFrontmatterDate(value: unknown): Date | null {
   if (!value) return null;

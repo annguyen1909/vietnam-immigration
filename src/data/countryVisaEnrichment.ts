@@ -51,14 +51,40 @@ export const countryVisaEnrichment: Record<string, Enrichment> = {
     ],
   },
   'united-kingdom': {
+    demonym: 'British citizens',
     eligibilityIntro:
-      'British citizens (United Kingdom passport holders) are generally eligible for the Vietnam eVisa for tourism and business. The online process suits direct flights from London or one-stop routes via hubs in the Middle East and Asia. Double-check name spelling against your passport MRZ line.',
+      'British passport holders (United Kingdom) enjoy a **45-day unilateral visa exemption** for tourism in Vietnam—no visa is needed for single stays of 45 days or fewer. Staying **46 to 90 days** or planning **multiple entries** across Vietnam, Cambodia, and Thailand? Apply online for a 90-day Vietnam eVisa before flying from London Heathrow or regional UK hubs.',
     travelInsight:
-      'Post-Brexit travel rules for other destinations do not change Vietnam eVisa requirements for UK passports—still apply online with a passport valid six months beyond arrival.',
+      'Post-Brexit EU travel rules do not affect Vietnam entry. Both the 45-day visa-free stay and the 90-day eVisa require a UK passport valid for at least 6 months beyond arrival and at least one blank page.',
+    fees: [
+      'Stays up to 45 days (tourism): Visa-free ($0 government fee) with valid UK passport and return/onward ticket.',
+      '90-day Single-Entry eVisa (Tourist or Business): $25 USD Government & Admin Fee + $69.99 service fee ($94.99 solo; groups of 2+ save $10–$30/pax).',
+      '90-day Multiple-Entry eVisa (Tourist or Business): $50 USD Government & Admin Fee + $69.99 service fee ($119.99 solo; groups of 2+ save $10–$30/pax).',
+      'Optional rush handling: Urgent 3 days (+$110/pax) or Super Urgent 1 day (+$220/pax).',
+    ],
+    customApplicationGuide:
+      'Count both your arrival and departure days when checking the 45-day limit. If your trip is 46+ days or you prefer multiple entries over 90 days without border-run uncertainty, apply online at least 5 business days before departure using your full UK passport MRZ name.',
+    passportRegulations:
+      '**UK Passport Validity Rules:** Your British passport must remain valid for at least **6 months from your entry date** into Vietnam and contain at least one blank page. British Overseas Citizen or emergency travel documents should confirm eligibility before booking.',
+    entryTransitGuide:
+      '**Flights from the UK:** Direct flights run from London Heathrow (LHR) to Hanoi (HAN) and Ho Chi Minh City (SGN) on Vietnam Airlines, with one-stop options via Doha, Dubai, Singapore, or Bangkok. If using a 90-day eVisa, your first landing airport in Vietnam must match the port listed on your approval PDF.',
+    embassyInfo: [
+      {
+        name: 'Embassy of the Socialist Republic of Vietnam in London',
+        address: '12–14 Victoria Road, Kensington, London W8 5RD, United Kingdom',
+        phone: '+44 20 7937 1912',
+        email: 'consular@vietnamembassy.org.uk',
+        website: 'https://vnembassy-london.mofa.gov.vn/',
+      },
+    ],
     faqs: [
       {
-        q: 'Can UK travelers get a multiple-entry Vietnam eVisa?',
-        a: 'Multiple-entry eVisas may be available depending on current government options. Select multiple entry only if you will leave and re-enter Vietnam during the same trip or within the visa validity period.',
+        q: 'Do UK citizens need a visa for Vietnam for 2 or 3 weeks in 2026?',
+        a: 'No. British passport holders qualify for Vietnam’s 45-day visa-free exemption for stays up to 45 days. If your trip exceeds 45 days (up to 90 days), apply online for a 90-day Vietnam eVisa before departure.',
+      },
+      {
+        q: 'Can UK travelers get a 90-day multiple-entry Vietnam eVisa?',
+        a: 'Yes. UK citizens can apply online for either a 90-day single-entry ($25 gov fee) or 90-day multiple-entry ($50 gov fee) Vietnam eVisa—ideal for winter stays or regional trips to Cambodia and Laos.',
       },
     ],
   },
@@ -110,26 +136,54 @@ export const countryVisaEnrichment: Record<string, Enrichment> = {
     ],
   },
   japan: {
+    demonym: 'Japanese citizens',
     eligibilityIntro:
-      'Japanese passport holders are typically eligible for Vietnam eVisas for tourism and business. Short holiday trips from Tokyo or Osaka are common—single-entry visas suit one-time visits, while multiple-entry options help frequent flyers.',
+      'Japanese passport holders qualify for Vietnam’s **45-day unilateral visa exemption** for short tourism or business visits. If you plan to stay **46 to 90 days** or need guaranteed **multiple entries** over three months, apply online for a 90-day Vietnam eVisa ($25 single / $50 multiple gov fee + $69.99 service fee).',
     travelInsight:
-      'Enter your name in the order shown on your Japanese passport romanization; do not invert family and given names.',
+      'Enter your name in the exact Latin romanization shown in your Japanese passport MRZ; do not invert family and given names. Frequent business flyers between Tokyo/Osaka and Hanoi or Ho Chi Minh City often prefer the 90-day Multiple Entry eVisa.',
+    fees: [
+      'Stays up to 45 days: Visa-free under Vietnam’s 45-day unilateral exemption.',
+      '90-day Single-Entry eVisa: $25 USD Government & Admin Fee + $69.99 service fee (groups of 2+ save $10–$30/pax).',
+      '90-day Multiple-Entry eVisa: $50 USD Government & Admin Fee + $69.99 service fee (groups of 2+ save $10–$30/pax).',
+    ],
+    passportRegulations:
+      '**Japanese Passport Rules:** Your Japanese passport must be valid for at least **6 months beyond your arrival date** in Vietnam and contain at least one blank page for immigration stamps, whether entering under the 45-day exemption or a 90-day eVisa.',
+    entryTransitGuide:
+      '**Flights from Japan:** Daily non-stop flights operate from Tokyo (NRT/HND), Osaka (KIX), Nagoya (NGO), and Fukuoka (FUK) into Hanoi (HAN), Ho Chi Minh City (SGN), and Da Nang (DAD) on ANA, JAL, Vietnam Airlines, and Vietjet.',
     faqs: [
       {
+        q: 'Do Japanese citizens need a visa for Vietnam in 2026?',
+        a: 'Not for stays of 45 days or fewer. For stays from 46 to 90 days—or repeated business visits within 90 days—apply online for a 90-day Vietnam eVisa.',
+      },
+      {
         q: 'Do Japanese citizens need onward tickets for Vietnam?',
-        a: 'Immigration may ask for proof of onward travel or accommodation. Keep hotel bookings or return flight evidence available on arrival.',
+        a: 'Yes—immigration and airlines may request proof of onward or return travel and accommodation, especially when entering under the 45-day visa exemption.',
       },
     ],
   },
   'south-korea': {
+    demonym: 'South Korean citizens',
     eligibilityIntro:
-      'Republic of Korea (South Korean) passport holders can usually apply online for a Vietnam eVisa before leisure or business travel. Weekend trips from Seoul to Da Nang are popular—apply early before holiday peaks.',
+      'South Korean (Republic of Korea) passport holders receive a **45-day unilateral visa exemption** for stays of 45 days or less in Vietnam. If you plan an extended **46 to 90 day** stay in Da Nang, Nha Trang, Hanoi, or Ho Chi Minh City—or want **multiple entries** over 90 days—apply online for a 90-day Vietnam eVisa before departure.',
     travelInsight:
-      'Korean travelers should verify the passport number on the approval letter matches the booklet they carry, especially if renewing passports close to departure.',
+      'Verify that the passport number on your eVisa matches your current passport booklet, especially if you recently switched to the new blue biometric Korean passport.',
+    fees: [
+      'Stays up to 45 days: Visa-free under Vietnam’s 45-day unilateral exemption.',
+      '90-day Single-Entry eVisa: $25 USD Government & Admin Fee + $69.99 service fee (groups of 2+ save $10–$30/pax).',
+      '90-day Multiple-Entry eVisa: $50 USD Government & Admin Fee + $69.99 service fee (groups of 2+ save $10–$30/pax).',
+    ],
+    passportRegulations:
+      '**South Korean Passport Rules:** Your Republic of Korea passport must have at least **6 months of validity** from your arrival date and at least one blank visa page.',
+    entryTransitGuide:
+      '**Flights from South Korea:** High-frequency non-stop flights connect Seoul Incheon (ICN) and Busan (PUS) to Da Nang (DAD), Nha Trang Cam Ranh (CXR), Phu Quoc (PQC), Hanoi (HAN), and Ho Chi Minh City (SGN).',
     faqs: [
       {
+        q: 'Do South Korean citizens need a Vietnam eVisa for a 1-week trip to Da Nang?',
+        a: 'No. South Korean citizens enjoy a 45-day visa-free stay. Apply for a 90-day eVisa only if your stay exceeds 45 days or you need a 90-day multiple-entry visa.',
+      },
+      {
         q: 'Can Koreans extend a Vietnam eVisa inside the country?',
-        a: 'Extensions may be possible at immigration offices before expiry but are not guaranteed. Plan your stay within the approved duration when possible.',
+        a: 'Extensions inside Vietnam are restricted and not guaranteed. If you plan to stay 46–90 days, apply for a 90-day eVisa before flying rather than relying on the 45-day exemption.',
       },
     ],
   },
@@ -194,14 +248,30 @@ export const countryVisaEnrichment: Record<string, Enrichment> = {
     ],
   },
   netherlands: {
+    demonym: 'Dutch citizens',
     eligibilityIntro:
-      'Dutch passport holders can generally obtain a Vietnam eVisa online for tourism or business without visiting The Hague for a sticker visa. Backpackers on long Asia routes should watch single vs multiple entry needs.',
+      'Yes — Dutch passport holders (Netherlands) **require a Vietnam eVisa** in 2026 for all mainland stays (the Netherlands is **not** on Vietnam’s 45-day unilateral exemption list). Apply online in minutes for a **90-day Single Entry ($25 gov fee)** or **90-day Multiple Entry ($50 gov fee)** eVisa—no embassy visit in The Hague needed.',
     travelInsight:
-      'Netherlands citizens traveling with EU friends still need their own Vietnam authorization—Schengen rules do not apply in Vietnam.',
+      'Dutch travelers traveling alongside German or French friends often assume they are visa-exempt too—only select EU nations have the 45-day exemption, so Netherlands citizens must hold an approved eVisa before boarding at Schiphol (AMS).',
+    fees: [
+      '90-day Single-Entry eVisa (Tourist or Business): $25 USD Government & Admin Fee + $69.99 service fee ($94.99 solo; groups of 2+ save $10–$30/pax).',
+      '90-day Multiple-Entry eVisa (Tourist or Business): $50 USD Government & Admin Fee + $69.99 service fee ($119.99 solo; groups of 2+ save $10–$30/pax).',
+      'Urgent options: Urgent 3 days (+$110/pax) or Super Urgent 1 day (+$220/pax) when departure is close.',
+    ],
+    customApplicationGuide:
+      'Enter Dutch surname prefixes (*van*, *de*, *van der*) exactly as printed in the MRZ at the bottom of your Netherlands passport bio page. Upload a separate white-background portrait photo with no glasses.',
+    passportRegulations:
+      '**Netherlands Passport Rules:** Your Dutch passport must be valid for at least **6 months beyond your arrival date** in Vietnam and have at least one blank page.',
+    entryTransitGuide:
+      '**Flights from Amsterdam (AMS):** Most routes from Schiphol connect via Doha, Dubai, Singapore, Kuala Lumpur, Taipei, or Paris into Hanoi (HAN) or Ho Chi Minh City (SGN). Ensure your eVisa entry port matches your first arrival airport in Vietnam.',
     faqs: [
       {
-        q: 'Can Dutch cyclists enter Vietnam with sports equipment?',
-        a: 'Bicycles and gear are allowed with standard customs rules; your eVisa covers entry authorization, not import duties on equipment.',
+        q: 'Are Dutch citizens visa-exempt for Vietnam in 2026?',
+        a: 'No. Unlike Germany or France, the Netherlands is not included in Vietnam’s 45-day unilateral visa exemption. Dutch passport holders need a 90-day Vietnam eVisa before flying (except direct international arrivals staying exclusively on Phu Quoc Island for up to 30 days).',
+      },
+      {
+        q: 'How long does a Vietnam eVisa take for Netherlands citizens?',
+        a: 'Standard assisted processing targets within 5 business days. Urgent (3 days) and Super Urgent (1 day) tiers are available if your Schiphol flight is soon.',
       },
     ],
   },
@@ -242,14 +312,28 @@ export const countryVisaEnrichment: Record<string, Enrichment> = {
     ],
   },
   'new-zealand': {
+    demonym: 'New Zealand citizens',
     eligibilityIntro:
-      'New Zealand passport holders can usually obtain a Vietnam eVisa online before tourism or business travel. Gap-year routes through Southeast Asia still require a valid authorization for the Vietnam portion.',
+      'Yes — New Zealand passport holders **require a Vietnam eVisa** in 2026 before boarding flights to mainland Vietnam. Apply 100% online for a **90-day Single Entry ($25 gov fee)** or **90-day Multiple Entry ($50 gov fee)** eVisa with no embassy trip to Wellington required.',
     travelInsight:
-      'NZ travelers combining Australia and Vietnam need separate planning—Australian visa rules do not cover Vietnam entry.',
+      'Kiwi travelers combining Vietnam with Cambodia, Thailand, or Laos should choose the **90-day Multiple Entry eVisa** upfront—a single-entry eVisa ends the moment you exit Vietnam.',
+    fees: [
+      '90-day Single-Entry eVisa (Tourist or Business): $25 USD Government & Admin Fee + $69.99 service fee ($94.99 solo; groups of 2+ save $10–$30/pax).',
+      '90-day Multiple-Entry eVisa (Tourist or Business): $50 USD Government & Admin Fee + $69.99 service fee ($119.99 solo; groups of 2+ save $10–$30/pax).',
+      'Optional rush handling: Urgent 3 days (+$110/pax) or Super Urgent 1 day (+$220/pax).',
+    ],
+    passportRegulations:
+      '**New Zealand Passport Rules:** Your NZ passport must have at least **6 months remaining validity** from your Vietnam arrival date and at least one blank visa page.',
+    entryTransitGuide:
+      '**Flights from New Zealand:** Departures from Auckland (AKL), Wellington (WLG), and Christchurch (CHC) commonly connect via Singapore, Sydney, Melbourne, or Kuala Lumpur into Ho Chi Minh City (SGN), Hanoi (HAN), or Da Nang (DAD). Airlines inspect your printed Vietnam eVisa at your New Zealand check-in counter.',
     faqs: [
       {
+        q: 'Do New Zealand citizens need a visa for Vietnam in 2026?',
+        a: 'Yes. New Zealand citizens require a Vietnam eVisa for mainland entry (90-day Single Entry $25 gov fee or Multiple Entry $50 gov fee). Only direct international arrivals staying solely on Phu Quoc Island up to 30 days are exempt.',
+      },
+      {
         q: 'Should New Zealanders print their Vietnam eVisa?',
-        a: 'Yes—print a copy and save a PDF offline. Remote island or bus trips may have limited connectivity at check-in desks.',
+        a: 'Yes—print two paper copies and save the PDF offline. Check-in agents in Auckland and immigration officers in Vietnam regularly ask for the printed approval.',
       },
     ],
   },
@@ -410,18 +494,28 @@ export const countryVisaEnrichment: Record<string, Enrichment> = {
     ],
   },
   switzerland: {
+    demonym: 'Swiss citizens',
     eligibilityIntro:
-      'Swiss passport holders are generally eligible for Vietnam eVisas for short visits. Business and tourism use different purpose codes—answer honestly on the form.',
+      'Yes — Swiss passport holders **require a Vietnam eVisa** in 2026 for mainland tourism or business (Switzerland is not on Vietnam’s unilateral 45-day exemption list). Apply online for a **90-day Single Entry ($25 gov fee)** or **90-day Multiple Entry ($50 gov fee)** eVisa without visiting Bern.',
     travelInsight:
-      'Multilingual Swiss passports still use Latin characters on the bio page for the application.',
+      'Multilingual Swiss passports list headers in German, French, Italian, and English—always type your name using the standard Latin characters printed in the passport MRZ line.',
+    fees: [
+      '90-day Single-Entry eVisa (Tourist or Business): $25 USD Government & Admin Fee + $69.99 service fee ($94.99 solo; groups of 2+ save $10–$30/pax).',
+      '90-day Multiple-Entry eVisa (Tourist or Business): $50 USD Government & Admin Fee + $69.99 service fee ($119.99 solo; groups of 2+ save $10–$30/pax).',
+      'Optional rush handling: Urgent 3 days (+$110/pax) or Super Urgent 1 day (+$220/pax).',
+    ],
+    passportRegulations:
+      '**Swiss Passport Rules:** Your Swiss passport must be valid for at least **6 months from your entry date** into Vietnam with at least one blank page.',
+    entryTransitGuide:
+      '**Flights from Zurich (ZRH) & Geneva (GVA):** One-stop routes operate via Singapore, Bangkok, Doha, Dubai, or Frankfurt into Hanoi (HAN) and Ho Chi Minh City (SGN). Confirm your approved eVisa port matches your first landing airport in Vietnam.',
     faqs: [
       {
-        q: 'Tourism or business—which purpose should Swiss applicants choose?',
-        a: 'Select the purpose that matches your trip. Tourist eVisas are not for paid work in Vietnam; choose business if attending meetings or trade events.',
+        q: 'Do Swiss citizens need a visa for Vietnam in 2026?',
+        a: 'Yes. Swiss citizens are eligible for the 90-day online Vietnam eVisa ($25 single entry or $50 multiple entry government fee) and must obtain approval before boarding.',
       },
       {
-        q: 'Do multilingual Swiss passports cause form problems?',
-        a: 'No. Enter the Latin-character data from your passport\u2019s machine-readable zone regardless of the German, French, or Italian fields.',
+        q: 'Tourism or business—which purpose should Swiss applicants choose?',
+        a: 'Select the purpose that matches your trip. Tourist eVisas cover leisure and family visits; choose Business if attending commercial meetings, conferences, or supplier visits.',
       },
     ],
   },
@@ -437,18 +531,28 @@ export const countryVisaEnrichment: Record<string, Enrichment> = {
       'Brussels departures may use French or Dutch ticket names—stay consistent with passport Latin line.',
   },
   ireland: {
+    demonym: 'Irish citizens',
     eligibilityIntro:
-      'Irish citizens can generally apply for a Vietnam eVisa online for tourism or business. Post-Brexit UK rules do not replace the need for your own Vietnamese authorization.',
+      'Yes — Irish passport holders (Republic of Ireland) **require a Vietnam eVisa** in 2026 before entering mainland Vietnam (unlike UK passports, Irish passports do not have a 45-day exemption). Apply online for a **90-day Single Entry ($25 gov fee)** or **90-day Multiple Entry ($50 gov fee)** eVisa.',
     travelInsight:
-      'Dublin–Asia connections often require overnight layovers—approval should be secured before check-in.',
+      'Irish travelers flying via London Heathrow or Dubai often assume UK 45-day exemption rules apply—always apply for your own Vietnam eVisa before departing Dublin (DUB).',
+    fees: [
+      '90-day Single-Entry eVisa (Tourist or Business): $25 USD Government & Admin Fee + $69.99 service fee ($94.99 solo; groups of 2+ save $10–$30/pax).',
+      '90-day Multiple-Entry eVisa (Tourist or Business): $50 USD Government & Admin Fee + $69.99 service fee ($119.99 solo; groups of 2+ save $10–$30/pax).',
+      'Optional rush handling: Urgent 3 days (+$110/pax) or Super Urgent 1 day (+$220/pax).',
+    ],
+    passportRegulations:
+      '**Irish Passport Rules:** Your Irish passport booklet must remain valid for at least **6 months beyond your arrival date** in Vietnam and contain at least one blank visa page. Passport cards cannot be used for international air travel to Vietnam.',
+    entryTransitGuide:
+      '**Flights from Dublin (DUB):** One-stop routes typically transit through Doha (Qatar Airways), Dubai (Emirates), Abu Dhabi (Etihad), or London (Vietnam Airlines) into Hanoi (HAN) or Ho Chi Minh City (SGN).',
     faqs: [
       {
-        q: 'Do post-Brexit UK rules cover Irish travelers to Vietnam?',
-        a: 'No. Irish citizens need their own Vietnam authorization; UK or EU arrangements do not substitute for a Vietnam eVisa.',
+        q: 'Do Irish citizens get the same 45-day Vietnam visa exemption as UK citizens?',
+        a: 'No. Only UK passport holders receive Vietnam’s 45-day unilateral exemption. Irish passport holders need a 90-day Vietnam eVisa before flying.',
       },
       {
         q: 'Should Irish travelers with long layovers apply early?',
-        a: 'Yes. Dublin–Asia routes often involve overnight layovers, so secure approval before check-in rather than relying on airport processing.',
+        a: 'Yes. Apply at least 5–7 business days before departing Dublin (or use Urgent 3-day / Super Urgent 1-day handling if flying soon) so you hold printed approval at check-in.',
       },
     ],
   },
@@ -510,18 +614,28 @@ export const countryVisaEnrichment: Record<string, Enrichment> = {
       'Carry USD or VND cash plans separately—visa approval does not guarantee airline boarding without document checks.',
   },
   'south-africa': {
+    demonym: 'South African citizens',
     eligibilityIntro:
-      'South African passport holders can usually apply for a Vietnam eVisa online for tourism or business. Passports must have blank pages and six months validity.',
+      'Yes — South African passport holders **require a Vietnam eVisa** in 2026 for tourism or business and can apply 100% online for up to **90 days** (**$25 Single Entry** or **$50 Multiple Entry** gov fee + $69.99 service fee) without visiting the Embassy in Pretoria.',
     travelInsight:
-      'Johannesburg–Asia connections are long—do not book tight layovers without approval in hand.',
+      'Johannesburg (JNB) and Cape Town (CPT) routings connect through Doha, Dubai, or Singapore—carry two printed copies of your approved eVisa because airlines check documents at departure and transit counters.',
+    fees: [
+      '90-day Single-Entry eVisa (Tourist or Business): $25 USD Government & Admin Fee + $69.99 service fee ($94.99 solo; groups of 2+ save $10–$30/pax).',
+      '90-day Multiple-Entry eVisa (Tourist or Business): $50 USD Government & Admin Fee + $69.99 service fee ($119.99 solo; groups of 2+ save $10–$30/pax).',
+      'Optional rush handling: Urgent 3 days (+$110/pax) or Super Urgent 1 day (+$220/pax).',
+    ],
+    passportRegulations:
+      '**South African Passport Rules:** Carry a standard green South African passport valid for at least **6 months beyond arrival** with at least one blank visa page (temporary passports are not recommended for eVisa travel).',
+    entryTransitGuide:
+      '**Flights from South Africa:** Common one-stop flights run from Johannesburg (JNB) and Cape Town (CPT) via Qatar Airways (Doha), Emirates (Dubai), or Singapore Airlines (Singapore) to Ho Chi Minh City (SGN) and Hanoi (HAN).',
     faqs: [
       {
-        q: 'What passport condition do South African travelers need?',
-        a: 'Carry a passport valid at least six months beyond arrival with blank pages for entry stamps; worn or damaged passports can cause boarding issues.',
+        q: 'Do South African citizens need a visa for Vietnam in 2026?',
+        a: 'Yes. South African citizens need a Vietnam eVisa before flying ($25 Single Entry or $50 Multiple Entry government fee, valid up to 90 days).',
       },
       {
-        q: 'Should South Africans avoid tight layovers?',
-        a: 'Yes. Johannesburg–Asia routings are long, so secure your approval before departure and avoid booking very short connecting times.',
+        q: 'What passport condition do South African travelers need?',
+        a: 'Your passport must be valid at least six months beyond arrival with blank pages for entry stamps; damaged or loose-binding passports can lead to denied boarding.',
       },
     ],
   },
